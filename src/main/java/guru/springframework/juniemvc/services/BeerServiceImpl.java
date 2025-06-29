@@ -1,11 +1,14 @@
 package guru.springframework.juniemvc.services;
 
 import guru.springframework.juniemvc.entities.Beer;
+import guru.springframework.juniemvc.mappers.BeerMapper;
+import guru.springframework.juniemvc.models.BeerDto;
 import guru.springframework.juniemvc.repositories.BeerRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Implementation of BeerService interface
@@ -14,24 +17,38 @@ import java.util.Optional;
 public class BeerServiceImpl implements BeerService {
 
     private final BeerRepository beerRepository;
+    private final BeerMapper beerMapper;
 
-    public BeerServiceImpl(BeerRepository beerRepository) {
+    public BeerServiceImpl(BeerRepository beerRepository, BeerMapper beerMapper) {
         this.beerRepository = beerRepository;
+        this.beerMapper = beerMapper;
     }
 
     @Override
-    public List<Beer> getAllBeers() {
-        return beerRepository.findAll();
+    public List<BeerDto> getAllBeers() {
+        return beerRepository.findAll()
+                .stream()
+                .map(beerMapper::beerToBeerDto)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public Optional<Beer> getBeerById(Integer id) {
-        return beerRepository.findById(id);
+    public Optional<BeerDto> getBeerById(Integer id) {
+        return beerRepository.findById(id)
+                .map(beerMapper::beerToBeerDto);
     }
 
     @Override
-    public Beer saveBeer(Beer beer) {
-        return beerRepository.save(beer);
+    public BeerDto saveBeer(BeerDto beerDto) {
+        Beer beer = beerMapper.beerDtoToBeer(beerDto);
+
+        // If the DTO has an ID, set it on the entity for updates
+        if (beerDto.id() != null) {
+            beer.setId(beerDto.id());
+        }
+
+        Beer savedBeer = beerRepository.save(beer);
+        return beerMapper.beerToBeerDto(savedBeer);
     }
 
     @Override

@@ -1,7 +1,8 @@
 package guru.springframework.juniemvc.controllers;
 
-import guru.springframework.juniemvc.entities.Beer;
+import guru.springframework.juniemvc.models.BeerDto;
 import guru.springframework.juniemvc.services.BeerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +27,7 @@ public class BeerController {
      * @return List of all beers
      */
     @GetMapping
-    public ResponseEntity<List<Beer>> getAllBeers() {
+    public ResponseEntity<List<BeerDto>> getAllBeers() {
         return new ResponseEntity<>(beerService.getAllBeers(), HttpStatus.OK);
     }
 
@@ -36,36 +37,48 @@ public class BeerController {
      * @return ResponseEntity with the beer if found, or NOT_FOUND status
      */
     @GetMapping("/{id}")
-    public ResponseEntity<Beer> getBeerById(@PathVariable Integer id) {
+    public ResponseEntity<BeerDto> getBeerById(@PathVariable Integer id) {
         return beerService.getBeerById(id)
-                .map(beer -> new ResponseEntity<>(beer, HttpStatus.OK))
+                .map(beerDto -> new ResponseEntity<>(beerDto, HttpStatus.OK))
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
     /**
      * Create a new beer
-     * @param beer the beer to create
+     * @param beerDto the beer to create
      * @return ResponseEntity with the created beer and CREATED status
      */
     @PostMapping
-    public ResponseEntity<Beer> createBeer(@RequestBody Beer beer) {
-        Beer savedBeer = beerService.saveBeer(beer);
-        return new ResponseEntity<>(savedBeer, HttpStatus.CREATED);
+    public ResponseEntity<BeerDto> createBeer(@Valid @RequestBody BeerDto beerDto) {
+        BeerDto savedBeerDto = beerService.saveBeer(beerDto);
+        return new ResponseEntity<>(savedBeerDto, HttpStatus.CREATED);
     }
 
     /**
      * Update an existing beer
      * @param id the beer ID to update
-     * @param beer the updated beer data
+     * @param beerDto the updated beer data
      * @return ResponseEntity with the updated beer if found, or NOT_FOUND status
      */
     @PutMapping("/{id}")
-    public ResponseEntity<Beer> updateBeer(@PathVariable Integer id, @RequestBody Beer beer) {
+    public ResponseEntity<BeerDto> updateBeer(@PathVariable Integer id, @Valid @RequestBody BeerDto beerDto) {
         return beerService.getBeerById(id)
-                .map(existingBeer -> {
-                    beer.setId(id);
-                    Beer updatedBeer = beerService.saveBeer(beer);
-                    return new ResponseEntity<>(updatedBeer, HttpStatus.OK);
+                .map(existingBeerDto -> {
+                    // Create a new BeerDto with the updated values and the existing ID
+                    BeerDto updatedBeerDto = new BeerDto(
+                            id,
+                            beerDto.version(),
+                            beerDto.beerName(),
+                            beerDto.beerStyle(),
+                            beerDto.upc(),
+                            beerDto.quantityOnHand(),
+                            beerDto.price(),
+                            beerDto.createdDate(),
+                            beerDto.updateDate()
+                    );
+
+                    BeerDto savedBeerDto = beerService.saveBeer(updatedBeerDto);
+                    return new ResponseEntity<>(savedBeerDto, HttpStatus.OK);
                 })
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }

@@ -1,7 +1,7 @@
 package guru.springframework.juniemvc.controllers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import guru.springframework.juniemvc.entities.Beer;
+import guru.springframework.juniemvc.models.BeerDto;
 import guru.springframework.juniemvc.services.BeerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,8 +12,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -38,38 +40,52 @@ class BeerControllerTest {
     @InjectMocks
     BeerController beerController;
 
-    Beer testBeer;
-    List<Beer> testBeers;
+    BeerDto testBeerDto;
+    List<BeerDto> testBeerDtos;
 
     @BeforeEach
     void setUp() {
-        // Initialize MockMvc
-        mockMvc = MockMvcBuilders.standaloneSetup(beerController).build();
-
-        testBeer = Beer.builder()
-                .id(1)
-                .beerName("Test Beer")
-                .beerStyle("IPA")
-                .upc("123456")
-                .price(new BigDecimal("12.99"))
-                .quantityOnHand(100)
+        // Initialize MockMvc with validation support
+        mockMvc = MockMvcBuilders
+                .standaloneSetup(beerController)
+                .setControllerAdvice(new ControllerExceptionHandler())
                 .build();
 
-        Beer testBeer2 = Beer.builder()
-                .id(2)
-                .beerName("Another Beer")
-                .beerStyle("Stout")
-                .upc("654321")
-                .price(new BigDecimal("14.99"))
-                .quantityOnHand(200)
-                .build();
+        // Configure ObjectMapper to handle Java 8 date/time
+        objectMapper.findAndRegisterModules();
 
-        testBeers = Arrays.asList(testBeer, testBeer2);
+        LocalDateTime now = LocalDateTime.now();
+
+        testBeerDto = new BeerDto(
+                1,
+                1,
+                "Test Beer",
+                "IPA",
+                "123456",
+                100,
+                new BigDecimal("12.99"),
+                now,
+                now
+        );
+
+        BeerDto testBeerDto2 = new BeerDto(
+                2,
+                1,
+                "Another Beer",
+                "Stout",
+                "654321",
+                200,
+                new BigDecimal("14.99"),
+                now,
+                now
+        );
+
+        testBeerDtos = Arrays.asList(testBeerDto, testBeerDto2);
     }
 
     @Test
     void testGetAllBeers() throws Exception {
-        given(beerService.getAllBeers()).willReturn(testBeers);
+        given(beerService.getAllBeers()).willReturn(testBeerDtos);
 
         mockMvc.perform(get("/api/v1/beers")
                 .accept(MediaType.APPLICATION_JSON))
@@ -84,7 +100,7 @@ class BeerControllerTest {
 
     @Test
     void testGetBeerById() throws Exception {
-        given(beerService.getBeerById(1)).willReturn(Optional.of(testBeer));
+        given(beerService.getBeerById(1)).willReturn(Optional.of(testBeerDto));
 
         mockMvc.perform(get("/api/v1/beers/1")
                 .accept(MediaType.APPLICATION_JSON))
@@ -105,78 +121,148 @@ class BeerControllerTest {
 
     @Test
     void testCreateBeer() throws Exception {
-        Beer beerToCreate = Beer.builder()
-                .beerName("New Beer")
-                .beerStyle("Lager")
-                .upc("111222")
-                .price(new BigDecimal("9.99"))
-                .quantityOnHand(50)
-                .build();
+        LocalDateTime now = LocalDateTime.now();
 
-        Beer savedBeer = Beer.builder()
-                .id(3)
-                .beerName("New Beer")
-                .beerStyle("Lager")
-                .upc("111222")
-                .price(new BigDecimal("9.99"))
-                .quantityOnHand(50)
-                .build();
+        BeerDto beerDtoToCreate = new BeerDto(
+                null,
+                null,
+                "New Beer",
+                "Lager",
+                "111222",
+                50,
+                new BigDecimal("9.99"),
+                null,
+                null
+        );
 
-        given(beerService.saveBeer(any(Beer.class))).willReturn(savedBeer);
+        BeerDto savedBeerDto = new BeerDto(
+                3,
+                1,
+                "New Beer",
+                "Lager",
+                "111222",
+                50,
+                new BigDecimal("9.99"),
+                now,
+                now
+        );
+
+        given(beerService.saveBeer(any(BeerDto.class))).willReturn(savedBeerDto);
 
         mockMvc.perform(post("/api/v1/beers")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(beerToCreate)))
+                .content(objectMapper.writeValueAsString(beerDtoToCreate)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(3)))
                 .andExpect(jsonPath("$.beerName", is("New Beer")));
     }
 
     @Test
+    void testCreateBeerValidationError() throws Exception {
+        BeerDto invalidBeerDto = new BeerDto(
+                null,
+                null,
+                "", // Invalid: empty beer name
+                "Lager",
+                "111222",
+                50,
+                new BigDecimal("9.99"),
+                null,
+                null
+        );
+
+        mockMvc.perform(post("/api/v1/beers")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(invalidBeerDto)))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> {
+                    Exception exception = result.getResolvedException();
+                    assert exception instanceof MethodArgumentNotValidException;
+                });
+    }
+
+    @Test
     void testUpdateBeer() throws Exception {
-        Beer beerToUpdate = Beer.builder()
-                .beerName("Updated Beer")
-                .beerStyle("IPA")
-                .upc("123456")
-                .price(new BigDecimal("13.99"))
-                .quantityOnHand(120)
-                .build();
+        LocalDateTime now = LocalDateTime.now();
 
-        Beer updatedBeer = Beer.builder()
-                .id(1)
-                .beerName("Updated Beer")
-                .beerStyle("IPA")
-                .upc("123456")
-                .price(new BigDecimal("13.99"))
-                .quantityOnHand(120)
-                .build();
+        BeerDto beerDtoToUpdate = new BeerDto(
+                null,
+                null,
+                "Updated Beer",
+                "IPA",
+                "123456",
+                120,
+                new BigDecimal("13.99"),
+                null,
+                null
+        );
 
-        given(beerService.getBeerById(1)).willReturn(Optional.of(testBeer));
-        given(beerService.saveBeer(any(Beer.class))).willReturn(updatedBeer);
+        BeerDto updatedBeerDto = new BeerDto(
+                1,
+                2,
+                "Updated Beer",
+                "IPA",
+                "123456",
+                120,
+                new BigDecimal("13.99"),
+                now,
+                now
+        );
+
+        given(beerService.getBeerById(1)).willReturn(Optional.of(testBeerDto));
+        given(beerService.saveBeer(any(BeerDto.class))).willReturn(updatedBeerDto);
 
         mockMvc.perform(put("/api/v1/beers/1")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(beerToUpdate)))
+                .content(objectMapper.writeValueAsString(beerDtoToUpdate)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.beerName", is("Updated Beer")));
     }
 
     @Test
+    void testUpdateBeerValidationError() throws Exception {
+        BeerDto invalidBeerDto = new BeerDto(
+                null,
+                null,
+                "Updated Beer",
+                "IPA",
+                "123456",
+                -10, // Invalid: negative quantity
+                new BigDecimal("13.99"),
+                null,
+                null
+        );
+
+        mockMvc.perform(put("/api/v1/beers/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(invalidBeerDto)))
+                .andExpect(status().isBadRequest())
+                .andExpect(result -> {
+                    Exception exception = result.getResolvedException();
+                    assert exception instanceof MethodArgumentNotValidException;
+                });
+    }
+
+    @Test
     void testUpdateBeerNotFound() throws Exception {
-        Beer beerToUpdate = Beer.builder()
-                .beerName("Updated Beer")
-                .beerStyle("IPA")
-                .upc("123456")
-                .price(new BigDecimal("13.99"))
-                .quantityOnHand(120)
-                .build();
+        BeerDto beerDtoToUpdate = new BeerDto(
+                null,
+                null,
+                "Updated Beer",
+                "IPA",
+                "123456",
+                120,
+                new BigDecimal("13.99"),
+                null,
+                null
+        );
 
         given(beerService.getBeerById(999)).willReturn(Optional.empty());
 
         mockMvc.perform(put("/api/v1/beers/999")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(beerToUpdate)))
+                .content(objectMapper.writeValueAsString(beerDtoToUpdate)))
                 .andExpect(status().isNotFound());
     }
 
