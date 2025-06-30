@@ -162,7 +162,7 @@ class BeerOrderLineMapperTest {
         // Then
         assertThat(dtos).hasSize(2);
         
-        BeerOrderLineDto dto1 = dtos.get(0);
+        BeerOrderLineDto dto1 = dtos.getFirst();
         assertThat(dto1.id()).isEqualTo(entity1.getId());
         assertThat(dto1.beerId()).isEqualTo(beer1.getId());
         assertThat(dto1.orderQuantity()).isEqualTo(entity1.getOrderQuantity());

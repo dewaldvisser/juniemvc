@@ -52,7 +52,7 @@ public class BeerOrderController {
     ResponseEntity<BeerOrderDto> getBeerOrderById(@PathVariable Integer id) {
         Optional<BeerOrderDto> beerOrder = beerOrderService.getBeerOrderById(id);
         
-        return beerOrder.map(order -> ResponseEntity.ok(order))
+        return beerOrder.map(ResponseEntity::ok)
                        .orElse(ResponseEntity.notFound().build());
     }
 

@@ -2,7 +2,6 @@ package guru.springframework.juniemvc.services;
 
 import guru.springframework.juniemvc.entities.Beer;
 import guru.springframework.juniemvc.entities.BeerOrder;
-import guru.springframework.juniemvc.entities.BeerOrderLine;
 import guru.springframework.juniemvc.exceptions.BeerNotFoundException;
 import guru.springframework.juniemvc.exceptions.BeerOrderNotFoundException;
 import guru.springframework.juniemvc.exceptions.InsufficientInventoryException;
@@ -108,7 +107,7 @@ class BeerOrderServiceImplTest {
 
         // Then
         assertThat(result).hasSize(1);
-        assertThat(result.get(0)).isEqualTo(testBeerOrderDto);
+        assertThat(result.getFirst()).isEqualTo(testBeerOrderDto);
         verify(beerOrderRepository).findAllWithOrderLines();
         verify(beerOrderMapper).toDtoList(orders);
     }
@@ -157,7 +156,7 @@ class BeerOrderServiceImplTest {
 
         // Then
         assertThat(result).hasSize(1);
-        assertThat(result.get(0)).isEqualTo(testBeerOrderDto);
+        assertThat(result.getFirst()).isEqualTo(testBeerOrderDto);
         verify(beerOrderRepository).findByCustomerRef("CUSTOMER-123");
         verify(beerOrderMapper).toDtoList(orders);
     }

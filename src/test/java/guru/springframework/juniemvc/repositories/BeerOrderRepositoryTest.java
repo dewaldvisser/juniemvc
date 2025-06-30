@@ -147,7 +147,7 @@ class BeerOrderRepositoryTest {
 
         // Then
         assertThat(orders).hasSize(1);
-        BeerOrder order = orders.get(0);
+        BeerOrder order = orders.getFirst();
         assertThat(order.getCustomerRef()).isEqualTo("CUSTOMER-123");
         assertThat(order.getStatus()).isEqualTo("PENDING");
     }

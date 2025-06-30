@@ -185,7 +185,7 @@ class BeerOrderMapperTest {
         // Then
         assertThat(dtos).hasSize(2);
         
-        BeerOrderDto dto1 = dtos.get(0);
+        BeerOrderDto dto1 = dtos.getFirst();
         assertThat(dto1.id()).isEqualTo(entity1.getId());
         assertThat(dto1.customerRef()).isEqualTo(entity1.getCustomerRef());
         assertThat(dto1.status()).isEqualTo(entity1.getStatus());

@@ -347,7 +347,7 @@ class BeerOrderLineRepositoryTest {
 
         // Then
         assertThat(pendingLinesForBeer1).hasSize(1);
-        BeerOrderLine line = pendingLinesForBeer1.get(0);
+        BeerOrderLine line = pendingLinesForBeer1.getFirst();
         assertThat(line.getBeer().getId()).isEqualTo(testBeer1.getId());
         assertThat(line.getStatus()).isEqualTo("PENDING");
         assertThat(line.getOrderQuantity()).isEqualTo(2);
