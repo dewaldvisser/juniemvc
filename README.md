@@ -1,8 +1,145 @@
 # JetBrains Junie
 ## Spring 6 Rest MVC
 
-The application is a simple Spring Boot 3 / Spring Framework 6 web application. It is used to help students learn how
-to use the Spring Framework. Step by step instructions and detailed explanations can be found within the course.
+The application is a Spring Boot 3 / Spring Framework 6 web application that demonstrates a complete beer inventory and order management system. It showcases Spring Boot best practices including RESTful API design, transaction management, comprehensive testing, and proper error handling.
+
+## Features
+
+### Beer Management
+- Complete CRUD operations for beer inventory
+- RESTful API endpoints for beer management
+- Comprehensive validation and error handling
+
+### Beer Order Management
+- Create and manage beer orders with multiple order lines
+- Order status tracking (PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED)
+- Inventory validation and allocation
+- Customer reference tracking
+- Comprehensive business logic validation
+
+## API Documentation
+
+### Beer API Endpoints
+
+#### Get All Beers
+```
+GET /api/v1/beers
+```
+Returns a list of all beers in the inventory.
+
+#### Get Beer by ID
+```
+GET /api/v1/beers/{id}
+```
+Returns a specific beer by its ID.
+
+#### Create Beer
+```
+POST /api/v1/beers
+Content-Type: application/json
+
+{
+  "beerName": "IPA Supreme",
+  "beerStyle": "IPA",
+  "upc": "123456789",
+  "price": 12.99,
+  "quantityOnHand": 100
+}
+```
+
+#### Update Beer
+```
+PUT /api/v1/beers/{id}
+Content-Type: application/json
+
+{
+  "beerName": "Updated IPA",
+  "beerStyle": "IPA",
+  "upc": "123456789",
+  "price": 13.99,
+  "quantityOnHand": 95
+}
+```
+
+#### Delete Beer
+```
+DELETE /api/v1/beers/{id}
+```
+
+### Beer Order API Endpoints
+
+#### Get All Beer Orders
+```
+GET /api/v1/beer-orders
+```
+Returns all beer orders. Optional query parameter `customerRef` to filter by customer.
+
+#### Get Beer Order by ID
+```
+GET /api/v1/beer-orders/{id}
+```
+Returns a specific beer order with all order lines.
+
+#### Create Beer Order
+```
+POST /api/v1/beer-orders
+Content-Type: application/json
+
+{
+  "customerRef": "CUSTOMER-001",
+  "orderLines": [
+    {
+      "beerId": 1,
+      "orderQuantity": 5
+    },
+    {
+      "beerId": 2,
+      "orderQuantity": 3
+    }
+  ]
+}
+```
+
+#### Update Order Status
+```
+PUT /api/v1/beer-orders/{id}/status
+Content-Type: application/json
+
+{
+  "status": "CONFIRMED"
+}
+```
+
+Valid statuses: PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED
+
+#### Delete Beer Order
+```
+DELETE /api/v1/beer-orders/{id}
+```
+
+## Running the Application
+
+1. Ensure you have Java 21 and Maven 3.9.6+ installed
+2. Clone the repository
+3. Run the application:
+   ```bash
+   mvn spring-boot:run
+   ```
+4. The application will start on `http://localhost:8080`
+5. API endpoints are available at `http://localhost:8080/api/v1/`
+
+## Testing
+
+Run all tests with:
+```bash
+mvn test
+```
+
+The application includes comprehensive test coverage:
+- Unit tests for services and controllers
+- Integration tests for API endpoints
+- Repository tests for data access
+- Transaction testing
 
 As you work through the course, please feel free to fork this repository to your out GitHub repo. Most links contain links
 to source code changes. If you encounter a problem you can compare your code to the lesson code. [See this link for help with compares](https://github.com/springframeworkguru/spring5webapp/wiki#getting-an-error-but-cannot-find-what-is-different-from-lesson-source-code)
