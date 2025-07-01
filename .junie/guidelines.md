@@ -182,3 +182,17 @@ logger.atDebug()
 * **Multiple outputs and formats:** Direct logs to consoles, rolling files, databases, or remote systems, and choose formats like JSON for seamless ingestion into ELK, Loki, or other log-analysis tools.
 
 * **Better tooling and analysis:** Structured logs and controlled log levels make it easier to filter noise, automate alerts, and visualize application behavior in real time.
+
+## 15. Database Migrations with Flyway
+* Use Flyway for versioned database schema migrations in Spring Boot applications.
+* Follow the naming convention: `V{version}__{description}.sql` (e.g., `V1__Create_user_table.sql`, `V2__Add_email_column_to_user.sql`).
+* Place migration files in `src/main/resources/db/migration/` directory.
+* Use sequential version numbers starting from V1, avoiding gaps in version sequences.
+* Write idempotent migrations when possible and always test migrations on a copy of production data.
+
+**Explanation:**
+
+* **Versioned schema evolution:** Flyway automatically tracks which migrations have been applied to your database, ensuring consistent schema evolution across different environments (development, testing, production).
+* **Team collaboration:** With versioned migration files in source control, team members can easily sync database schema changes, reducing conflicts and manual coordination.
+* **Deployment reliability:** Automated migrations during application startup eliminate manual database update steps, reducing deployment errors and ensuring consistency.
+* **Rollback safety:** While Flyway doesn't automatically rollback failed migrations, following proper naming conventions and testing practices helps identify and resolve migration issues quickly.
