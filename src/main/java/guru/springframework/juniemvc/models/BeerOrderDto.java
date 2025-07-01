@@ -13,19 +13,23 @@ import java.util.Set;
  * DTO for BeerOrder entity
  */
 public record BeerOrderDto(
+        // Read only
         Integer id,
         Integer version,
-        
+
+        // Reference information from customer
         @NotBlank(message = "Customer reference is required")
         String customerRef,
         
         @NotNull(message = "Payment amount is required")
         @Positive(message = "Payment amount must be positive")
         BigDecimal paymentAmount,
-        
+
+        // Enum status of the order, NEW, PAID, CANCELLED, INPROCESS, COMPLETE
         @NotBlank(message = "Status is required")
         String status,
-        
+
+        // Read only
         LocalDateTime createdDate,
         LocalDateTime updateDate,
         

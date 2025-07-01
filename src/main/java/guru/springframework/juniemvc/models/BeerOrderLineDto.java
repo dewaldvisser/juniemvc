@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
  * DTO for BeerOrderLine entity
  */
 public record BeerOrderLineDto(
+        // Read only
         Integer id,
         Integer version,
         
@@ -28,7 +29,8 @@ public record BeerOrderLineDto(
         
         @NotBlank(message = "Status is required")
         String status,
-        
+
+        // Read only
         LocalDateTime createdDate,
         LocalDateTime updateDate
 ) {

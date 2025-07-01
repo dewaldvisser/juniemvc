@@ -1,0 +1,63 @@
+type: object
+required:
+  - customerRef
+  - paymentAmount
+  - status
+properties:
+  id:
+    description: "Unique identifier for the beer order (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  version:
+    description: "Version number for optimistic locking (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  customerRef:
+    description: "Customer reference identifier for the order"
+    type: string
+    minLength: 1
+    example: "CUSTOMER-123"
+  paymentAmount:
+    description: "Total payment amount for the order"
+    type: number
+    format: decimal
+    exclusiveMinimum: 0
+    example: 45.99
+  status:
+    description: "Current status of the beer order"
+    type: string
+    enum:
+      - NEW
+      - PAID
+      - CANCELLED
+      - INPROCESS
+      - COMPLETE
+    example: "NEW"
+  createdDate:
+    description: "Date and time when the order was created (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-15T10:30:00"
+  updateDate:
+    description: "Date and time when the order was last updated (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-20T14:45:00"
+  beerOrderLines:
+    description: "List of beer order line items"
+    type: array
+    items:
+      $ref: 'BeerOrderLineDto.yaml'
+    example:
+      - beerId: 1
+        orderQuantity: 2
+        quantityAllocated: 0
+        status: "NEW"
+      - beerId: 2
+        orderQuantity: 1
+        quantityAllocated: 0
+        status: "NEW"

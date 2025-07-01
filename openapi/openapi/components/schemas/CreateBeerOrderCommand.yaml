@@ -1,0 +1,21 @@
+type: object
+required:
+  - customerRef
+  - orderLines
+properties:
+  customerRef:
+    description: "Customer reference identifier for the new order"
+    type: string
+    minLength: 1
+    example: "CUSTOMER-123"
+  orderLines:
+    description: "List of beer order line items to be created"
+    type: array
+    minItems: 1
+    items:
+      $ref: 'CreateBeerOrderLineCommand.yaml'
+    example:
+      - beerId: 1
+        orderQuantity: 2
+      - beerId: 2
+        orderQuantity: 1

@@ -35,6 +35,8 @@ externalDocs:
 tags:
   - name: Beer
     description: "Operations for managing beer inventory and data."
+  - name: Beer Order
+    description: "Operations for managing beer orders and order processing."
   - name: Echo
     description: "Example echo operations."
   - name: User
@@ -49,6 +51,7 @@ x-tagGroups:
   - name: Beer Management
     tags:
       - Beer
+      - Beer Order
   - name: General
     tags:
       - User
@@ -71,18 +74,12 @@ paths:
     $ref: 'paths/beers.yaml'
   '/beers/{id}':
     $ref: 'paths/beers_{id}.yaml'
-  '/users/{username}':
-    $ref: 'paths/users_{username}.yaml'
-  '/user':
-    $ref: 'paths/user.yaml'
-  '/user/list':
-    $ref: 'paths/user-status.yaml'
-  /pathItem:
-    $ref: paths/pathItem.yaml
-  /pathItemWithExamples:
-    $ref: paths/pathItemWithExamples.yaml
-  '/echo':
-    $ref: 'paths/echo.yaml'
+  '/beer-orders':
+    $ref: 'paths/beer-orders.yaml'
+  '/beer-orders/{id}':
+    $ref: 'paths/beer-orders_{id}.yaml'
+  '/beer-orders/{id}/status':
+    $ref: 'paths/beer-orders_{id}_status.yaml'
 components:
   securitySchemes:
     main_auth:
@@ -102,21 +99,3 @@ components:
     basic_auth:
       type: http
       scheme: basic
-webhooks:
-  userInfo:
-    post:
-      summary: New user webhook
-      description: "Information about a new user in the system."
-      operationId: userInfo
-      tags:
-        - Info
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: 'components/schemas/User.yaml'
-      responses:
-        '200':
-          description: "Successfully retrieved information about a new user."
-      security:
-        - api_key: []

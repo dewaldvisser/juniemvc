@@ -1,0 +1,53 @@
+type: object
+required:
+  - beerId
+  - orderQuantity
+  - status
+properties:
+  id:
+    description: "Unique identifier for the beer order line (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  version:
+    description: "Version number for optimistic locking (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  beerId:
+    description: "Identifier of the beer being ordered"
+    type: integer
+    minimum: 1
+    example: 1
+  beer:
+    description: "Beer details (populated when available)"
+    allOf:
+      - $ref: 'BeerDto.yaml'
+    readOnly: true
+  orderQuantity:
+    description: "Quantity of beer ordered"
+    type: integer
+    minimum: 1
+    example: 2
+  quantityAllocated:
+    description: "Quantity of beer allocated for this order line"
+    type: integer
+    minimum: 0
+    example: 0
+  status:
+    description: "Status of the order line item"
+    type: string
+    minLength: 1
+    example: "NEW"
+  createdDate:
+    description: "Date and time when the order line was created (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-15T10:30:00"
+  updateDate:
+    description: "Date and time when the order line was last updated (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-20T14:45:00"

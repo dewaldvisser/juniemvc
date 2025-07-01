@@ -1,0 +1,15 @@
+type: object
+required:
+  - status
+properties:
+  status:
+    description: "New status for the beer order"
+    type: string
+    minLength: 1
+    enum:
+      - NEW
+      - PAID
+      - CANCELLED
+      - INPROCESS
+      - COMPLETE
+    example: "PAID"
