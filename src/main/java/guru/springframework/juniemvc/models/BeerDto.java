@@ -12,15 +12,18 @@ import java.time.LocalDateTime;
  * Data Transfer Object for Beer
  */
 public record BeerDto(
+        // Read only
         Integer id,
         Integer version,
         
         @NotBlank(message = "Beer name is required")
         String beerName,
-        
+
+        // Style of the beer, ALE, PALE ALE, IPA, etc
         @NotBlank(message = "Beer style is required")
         String beerStyle,
-        
+
+        // Universal Product Code, a 13-digit number assigned to each unique beer product by the Federal Bar Association
         @NotBlank(message = "UPC is required")
         String upc,
         
@@ -31,7 +34,8 @@ public record BeerDto(
         @NotNull(message = "Price is required")
         @Positive(message = "Price must be greater than zero")
         BigDecimal price,
-        
+
+        // Read only
         LocalDateTime createdDate,
         LocalDateTime updateDate
 ) {

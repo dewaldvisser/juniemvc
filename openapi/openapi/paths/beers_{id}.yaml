@@ -1,0 +1,113 @@
+parameters:
+  - name: id
+    in: path
+    description: "The unique identifier of the beer"
+    required: true
+    schema:
+      type: integer
+      example: 1
+get:
+  tags:
+    - Beer
+  summary: Get a beer by ID
+  description: "Retrieve a specific beer by its unique identifier."
+  operationId: getBeerById
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  responses:
+    '200':
+      description: Successfully retrieved the beer
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerDto.yaml'
+          example:
+            id: 1
+            version: 1
+            beerName: "Mango Bobs"
+            beerStyle: "IPA"
+            upc: "1234567890123"
+            quantityOnHand: 50
+            price: 12.99
+            createdDate: "2023-01-15T10:30:00"
+            updateDate: "2023-01-20T14:45:00"
+    '404':
+      description: Beer not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+put:
+  tags:
+    - Beer
+  summary: Update an existing beer
+  description: "Update an existing beer by its ID. All fields except ID, createdDate, and updateDate can be modified."
+  operationId: updateBeer
+  security:
+    - main_auth:
+        - 'write:beers'
+    - api_key: []
+  requestBody:
+    description: "Updated beer data"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/BeerDto.yaml'
+        example:
+          version: 1
+          beerName: "Updated Mango Bobs"
+          beerStyle: "IPA"
+          upc: "1234567890123"
+          quantityOnHand: 75
+          price: 13.99
+  responses:
+    '200':
+      description: Successfully updated the beer
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerDto.yaml'
+          example:
+            id: 1
+            version: 2
+            beerName: "Updated Mango Bobs"
+            beerStyle: "IPA"
+            upc: "1234567890123"
+            quantityOnHand: 75
+            price: 13.99
+            createdDate: "2023-01-15T10:30:00"
+            updateDate: "2023-01-22T16:20:00"
+    '400':
+      description: Invalid input - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '404':
+      description: Beer not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+delete:
+  tags:
+    - Beer
+  summary: Delete a beer
+  description: "Delete a beer by its unique identifier."
+  operationId: deleteBeer
+  security:
+    - main_auth:
+        - 'write:beers'
+    - api_key: []
+  responses:
+    '204':
+      description: Successfully deleted the beer
+    '404':
+      description: Beer not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
