@@ -37,29 +37,11 @@ tags:
     description: "Operations for managing beer inventory and data."
   - name: Beer Order
     description: "Operations for managing beer orders and order processing."
-  - name: Echo
-    description: "Example echo operations."
-  - name: User
-    description: "Example actions on user accounts."
-  - name: Admin
-    description: "Example operations reserved for administrators."
-  - name: Info
-    description: "Example operations for retrieving information."
-  - name: Tag
-    description: "This is a tag description."
 x-tagGroups:
   - name: Beer Management
     tags:
       - Beer
       - Beer Order
-  - name: General
-    tags:
-      - User
-      - Info
-      - Echo
-  - name: Administration
-    tags:
-      - Admin
 servers:
   - url: http://localhost:8080/api/v1
     description: Local development server
