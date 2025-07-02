@@ -1,0 +1,101 @@
+get:
+  tags:
+    - Customer
+  summary: Get all customers
+  description: "Retrieve a list of all customers in the system."
+  operationId: getAllCustomers
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  responses:
+    '200':
+      description: Successfully retrieved list of customers
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/Customer.yaml'
+          example:
+            - id: 1
+              version: 1
+              name: "John Doe"
+              email: "john.doe@example.com"
+              phoneNumber: "+1-555-123-4567"
+              addressLine1: "123 Main St"
+              addressLine2: "Apt 4B"
+              city: "Springfield"
+              state: "IL"
+              postalCode: "62701"
+              createdDate: "2023-01-15T10:30:00"
+              updateDate: "2023-01-20T14:45:00"
+            - id: 2
+              version: 1
+              name: "Jane Smith"
+              email: "jane.smith@example.com"
+              phoneNumber: "+1-555-987-6543"
+              addressLine1: "456 Oak Ave"
+              city: "Chicago"
+              state: "IL"
+              postalCode: "60601"
+              createdDate: "2023-01-16T11:30:00"
+              updateDate: "2023-01-21T15:45:00"
+    '401':
+      description: Unauthorized - authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+post:
+  tags:
+    - Customer
+  summary: Create a new customer
+  description: "Create a new customer in the system. The ID, version, createdDate, and updateDate fields will be automatically generated and should not be provided in the request."
+  operationId: createCustomer
+  security:
+    - main_auth:
+        - 'write:customers'
+    - api_key: []
+  requestBody:
+    description: "Customer data to create"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/CreateCustomerRequest.yaml'
+        example:
+          name: "Alice Johnson"
+          email: "alice.johnson@example.com"
+          phoneNumber: "+1-555-456-7890"
+          addressLine1: "789 Pine St"
+          addressLine2: "Suite 200"
+          city: "Peoria"
+          state: "IL"
+          postalCode: "61602"
+  responses:
+    '201':
+      description: Successfully created a new customer
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Customer.yaml'
+          example:
+            id: 3
+            version: 1
+            name: "Alice Johnson"
+            email: "alice.johnson@example.com"
+            phoneNumber: "+1-555-456-7890"
+            addressLine1: "789 Pine St"
+            addressLine2: "Suite 200"
+            city: "Peoria"
+            state: "IL"
+            postalCode: "61602"
+            createdDate: "2023-01-22T09:15:00"
+            updateDate: "2023-01-22T09:15:00"
+    '400':
+      description: Invalid input - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'

@@ -37,11 +37,14 @@ tags:
     description: "Operations for managing beer inventory and data."
   - name: Beer Order
     description: "Operations for managing beer orders and order processing."
+  - name: Customer
+    description: "Operations for managing customer data and information."
 x-tagGroups:
   - name: Beer Management
     tags:
       - Beer
       - Beer Order
+      - Customer
 servers:
   - url: http://localhost:8080/api/v1
     description: Local development server
@@ -62,6 +65,10 @@ paths:
     $ref: 'paths/beer-orders_{id}.yaml'
   '/beer-orders/{id}/status':
     $ref: 'paths/beer-orders_{id}_status.yaml'
+  '/customers':
+    $ref: 'paths/customers.yaml'
+  '/customers/{id}':
+    $ref: 'paths/customers_{id}.yaml'
 components:
   securitySchemes:
     main_auth:

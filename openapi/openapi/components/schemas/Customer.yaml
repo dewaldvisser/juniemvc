@@ -1,0 +1,76 @@
+type: object
+required:
+  - name
+  - addressLine1
+  - city
+  - state
+  - postalCode
+properties:
+  id:
+    description: "Unique identifier for the customer (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  version:
+    description: "Version number for optimistic locking (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  name:
+    description: "Full name of the customer"
+    type: string
+    minLength: 1
+    maxLength: 255
+    example: "John Doe"
+  email:
+    description: "Email address of the customer"
+    type: string
+    format: email
+    maxLength: 255
+    example: "john.doe@example.com"
+  phoneNumber:
+    description: "Phone number of the customer"
+    type: string
+    maxLength: 255
+    example: "+1-555-123-4567"
+  addressLine1:
+    description: "Primary address line (street address)"
+    type: string
+    minLength: 1
+    maxLength: 255
+    example: "123 Main St"
+  addressLine2:
+    description: "Secondary address line (apartment, suite, etc.)"
+    type: string
+    maxLength: 255
+    example: "Apt 4B"
+  city:
+    description: "City name"
+    type: string
+    minLength: 1
+    maxLength: 255
+    example: "Springfield"
+  state:
+    description: "State or province"
+    type: string
+    minLength: 1
+    maxLength: 255
+    example: "IL"
+  postalCode:
+    description: "Postal or ZIP code"
+    type: string
+    minLength: 1
+    maxLength: 255
+    example: "62701"
+  createdDate:
+    description: "Date and time when the customer was created (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-15T10:30:00"
+  updateDate:
+    description: "Date and time when the customer was last updated (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-20T14:45:00"

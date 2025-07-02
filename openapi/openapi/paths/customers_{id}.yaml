@@ -1,0 +1,121 @@
+parameters:
+  - name: id
+    in: path
+    description: "The unique identifier of the customer"
+    required: true
+    schema:
+      type: integer
+      example: 1
+get:
+  tags:
+    - Customer
+  summary: Get a customer by ID
+  description: "Retrieve a specific customer by its unique identifier."
+  operationId: getCustomerById
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  responses:
+    '200':
+      description: Successfully retrieved the customer
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Customer.yaml'
+          example:
+            id: 1
+            version: 1
+            name: "John Doe"
+            email: "john.doe@example.com"
+            phoneNumber: "+1-555-123-4567"
+            addressLine1: "123 Main St"
+            addressLine2: "Apt 4B"
+            city: "Springfield"
+            state: "IL"
+            postalCode: "62701"
+            createdDate: "2023-01-15T10:30:00"
+            updateDate: "2023-01-20T14:45:00"
+    '404':
+      description: Customer not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+put:
+  tags:
+    - Customer
+  summary: Update an existing customer
+  description: "Update an existing customer by its ID. All fields except ID, createdDate, and updateDate can be modified."
+  operationId: updateCustomer
+  security:
+    - main_auth:
+        - 'write:customers'
+    - api_key: []
+  requestBody:
+    description: "Updated customer data"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/UpdateCustomerRequest.yaml'
+        example:
+          name: "John Updated Doe"
+          email: "john.updated@example.com"
+          phoneNumber: "+1-555-123-9999"
+          addressLine1: "123 Updated Main St"
+          addressLine2: "Apt 5C"
+          city: "Springfield"
+          state: "IL"
+          postalCode: "62701"
+  responses:
+    '200':
+      description: Successfully updated the customer
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Customer.yaml'
+          example:
+            id: 1
+            version: 2
+            name: "John Updated Doe"
+            email: "john.updated@example.com"
+            phoneNumber: "+1-555-123-9999"
+            addressLine1: "123 Updated Main St"
+            addressLine2: "Apt 5C"
+            city: "Springfield"
+            state: "IL"
+            postalCode: "62701"
+            createdDate: "2023-01-15T10:30:00"
+            updateDate: "2023-01-22T16:20:00"
+    '400':
+      description: Invalid input - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '404':
+      description: Customer not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+delete:
+  tags:
+    - Customer
+  summary: Delete a customer
+  description: "Delete a customer by its unique identifier."
+  operationId: deleteCustomer
+  security:
+    - main_auth:
+        - 'write:customers'
+    - api_key: []
+  responses:
+    '204':
+      description: Successfully deleted the customer
+    '404':
+      description: Customer not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
