@@ -90,7 +90,7 @@ class BeerOrderMapperTest {
         // Then
         assertThat(dto).isNotNull();
         assertThat(dto.beerOrderLines()).hasSize(1);
-        
+
         var orderLineDto = dto.beerOrderLines().iterator().next();
         assertThat(orderLineDto.id()).isEqualTo(orderLine.getId());
         assertThat(orderLineDto.beerId()).isEqualTo(beer.getId());
@@ -106,6 +106,7 @@ class BeerOrderMapperTest {
                 1,
                 1,
                 "CUSTOMER-123",
+                null,
                 new BigDecimal("25.98"),
                 "PENDING",
                 LocalDateTime.now(),
@@ -184,7 +185,7 @@ class BeerOrderMapperTest {
 
         // Then
         assertThat(dtos).hasSize(2);
-        
+
         BeerOrderDto dto1 = dtos.getFirst();
         assertThat(dto1.id()).isEqualTo(entity1.getId());
         assertThat(dto1.customerRef()).isEqualTo(entity1.getCustomerRef());
@@ -214,6 +215,7 @@ class BeerOrderMapperTest {
                 999, // Should be ignored
                 999, // Should be ignored
                 "NEW-CUSTOMER",
+                null,
                 new BigDecimal("50.00"),
                 "CONFIRMED",
                 LocalDateTime.now(), // Should be ignored

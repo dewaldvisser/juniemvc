@@ -31,6 +31,10 @@ public class BeerOrder {
     @Column(nullable = false)
     private String customerRef;
 
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
+
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal paymentAmount;
 

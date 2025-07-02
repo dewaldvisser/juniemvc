@@ -258,6 +258,38 @@ openapi/
 * Use `npm start` to preview the documentation locally
 * Always validate the specification before committing changes
 
+**Task lists:**
+* Task lists must be enumerated and have a placeholder [] for marking as done [x] upon task completion.
+**Task List Structure:**
+```
+# Heading description
+
+## 1. Section 1
+
+### 1.1 Sub-section
+- [] 1.1.1 Task 1
+- [] 1.1.2 Task 2
+  - [] 1.1.2.1 Item 1
+  - [] 1.1.2.2 Item 2
+- [] 1.1.3 Task 3
+- [] 1.1.4 Task 4
+
+### 1.2 Sub-section
+- [] 1.2.1 Task 1
+- [] 1.2.2 Task 2
+
+## 2. Section 2
+
+### 2.1 Sub-section
+- [] 2.1.1 Task 1
+- [] 2.1.2 Task 2
+  - [] 2.1.2.1 Item 1
+  - [] 2.1.2.2 Item 2
+- [] 2.1.3 Task 3
+- [] 2.1.4 Task 4
+
+```
+
 **Explanation:**
 
 * **Modular Organization:** Breaking the OpenAPI specification into separate files makes it easier to maintain, review, and collaborate on API documentation. Each path and component can be edited independently.

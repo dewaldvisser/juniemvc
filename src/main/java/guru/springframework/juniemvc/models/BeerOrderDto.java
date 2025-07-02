@@ -20,7 +20,10 @@ public record BeerOrderDto(
         // Reference information from customer
         @NotBlank(message = "Customer reference is required")
         String customerRef,
-        
+
+        // Customer ID reference (foreign key)
+        Integer customerId,
+
         @NotNull(message = "Payment amount is required")
         @Positive(message = "Payment amount must be positive")
         BigDecimal paymentAmount,
@@ -32,7 +35,7 @@ public record BeerOrderDto(
         // Read only
         LocalDateTime createdDate,
         LocalDateTime updateDate,
-        
+
         @Valid
         Set<BeerOrderLineDto> beerOrderLines
 ) {

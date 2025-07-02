@@ -18,6 +18,7 @@ public interface BeerOrderMapper {
      * @param entity the BeerOrder entity
      * @return BeerOrderDto
      */
+    @Mapping(target = "customerId", source = "customer.id")
     BeerOrderDto toDto(BeerOrder entity);
 
     /**
@@ -29,6 +30,7 @@ public interface BeerOrderMapper {
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
     @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "customer", ignore = true)
     BeerOrder toEntity(BeerOrderDto dto);
 
     /**
@@ -61,5 +63,6 @@ public interface BeerOrderMapper {
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
     @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "customer", ignore = true)
     void updateEntityFromDto(BeerOrderDto dto, @MappingTarget BeerOrder entity);
 }

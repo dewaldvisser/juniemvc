@@ -81,6 +81,7 @@ class BeerOrderServiceImplTest {
                 1,
                 1,
                 "CUSTOMER-123",
+                null,
                 new BigDecimal("25.98"),
                 "PENDING",
                 LocalDateTime.now(),

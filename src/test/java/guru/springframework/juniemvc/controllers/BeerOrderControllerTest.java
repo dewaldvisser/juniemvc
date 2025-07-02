@@ -48,7 +48,7 @@ class BeerOrderControllerTest {
     void getAllBeerOrders_ShouldReturnAllOrders() throws Exception {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
-                1, 1, "CUSTOMER-123", new BigDecimal("25.98"), "PENDING",
+                1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
                 LocalDateTime.now(), LocalDateTime.now(), Set.of()
         );
         List<BeerOrderDto> orders = List.of(orderDto);
@@ -72,7 +72,7 @@ class BeerOrderControllerTest {
     void getAllBeerOrders_WithCustomerRefFilter_ShouldReturnFilteredOrders() throws Exception {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
-                1, 1, "CUSTOMER-123", new BigDecimal("25.98"), "PENDING",
+                1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
                 LocalDateTime.now(), LocalDateTime.now(), Set.of()
         );
         List<BeerOrderDto> orders = List.of(orderDto);
@@ -95,7 +95,7 @@ class BeerOrderControllerTest {
     void getBeerOrderById_WhenOrderExists_ShouldReturnOrder() throws Exception {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
-                1, 1, "CUSTOMER-123", new BigDecimal("25.98"), "PENDING",
+                1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
                 LocalDateTime.now(), LocalDateTime.now(), Set.of()
         );
 
@@ -131,7 +131,7 @@ class BeerOrderControllerTest {
         CreateBeerOrderCommand command = new CreateBeerOrderCommand("CUSTOMER-123", List.of(lineCommand));
 
         BeerOrderDto createdOrder = new BeerOrderDto(
-                1, 1, "CUSTOMER-123", new BigDecimal("25.98"), "PENDING",
+                1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
                 LocalDateTime.now(), LocalDateTime.now(), Set.of()
         );
 
@@ -248,7 +248,7 @@ class BeerOrderControllerTest {
     void updateBeerOrderStatus_WithValidStatus_ShouldUpdateOrder() throws Exception {
         // Given
         BeerOrderDto updatedOrder = new BeerOrderDto(
-                1, 1, "CUSTOMER-123", new BigDecimal("25.98"), "CONFIRMED",
+                1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "CONFIRMED",
                 LocalDateTime.now(), LocalDateTime.now(), Set.of()
         );
 
@@ -395,7 +395,7 @@ class BeerOrderControllerTest {
     void getAllBeerOrders_WithEmptyCustomerRef_ShouldReturnAllOrders() throws Exception {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
-                1, 1, "CUSTOMER-123", new BigDecimal("25.98"), "PENDING",
+                1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
                 LocalDateTime.now(), LocalDateTime.now(), Set.of()
         );
         List<BeerOrderDto> orders = List.of(orderDto);

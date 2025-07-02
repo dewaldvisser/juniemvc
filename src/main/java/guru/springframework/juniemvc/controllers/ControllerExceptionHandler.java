@@ -2,6 +2,7 @@ package guru.springframework.juniemvc.controllers;
 
 import guru.springframework.juniemvc.exceptions.BeerNotFoundException;
 import guru.springframework.juniemvc.exceptions.BeerOrderNotFoundException;
+import guru.springframework.juniemvc.exceptions.CustomerNotFoundException;
 import guru.springframework.juniemvc.exceptions.InsufficientInventoryException;
 import guru.springframework.juniemvc.exceptions.InvalidOrderStatusException;
 import org.springframework.http.HttpStatus;
@@ -49,6 +50,21 @@ public class ControllerExceptionHandler {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problemDetail.setTitle("Beer Order Not Found");
         problemDetail.setType(URI.create("https://api.juniemvc.com/problems/beer-order-not-found"));
+        problemDetail.setProperty("timestamp", Instant.now());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
+    }
+
+    /**
+     * Handle CustomerNotFoundException
+     * @param ex the exception
+     * @return ResponseEntity with ProblemDetail
+     */
+    @ExceptionHandler(CustomerNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleCustomerNotFoundException(CustomerNotFoundException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problemDetail.setTitle("Customer Not Found");
+        problemDetail.setType(URI.create("https://api.juniemvc.com/problems/customer-not-found"));
         problemDetail.setProperty("timestamp", Instant.now());
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
