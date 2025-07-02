@@ -200,7 +200,7 @@ class CustomerMapperTest {
         // Then
         assertThat(dtos).hasSize(2);
 
-        CustomerDto dto1 = dtos.get(0);
+        CustomerDto dto1 = dtos.getFirst();
         assertThat(dto1.id()).isEqualTo(entity1.getId());
         assertThat(dto1.name()).isEqualTo(entity1.getName());
         assertThat(dto1.email()).isEqualTo(entity1.getEmail());
