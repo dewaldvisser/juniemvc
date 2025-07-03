@@ -189,6 +189,8 @@ logger.atDebug()
 * Place migration files in `src/main/resources/db/migration/` directory.
 * Use sequential version numbers starting from V1, avoiding gaps in version sequences.
 * Write idempotent migrations when possible and always test migrations on a copy of production data.
+* Use H2 compliant SQL syntax for database migrations.
+* When altering tables to add a property with a foreign key constraint, add the new colum first and then add the foreign key constraint in a second SQL statement.
 
 **Explanation:**
 
@@ -258,9 +260,28 @@ openapi/
 * Use `npm start` to preview the documentation locally
 * Always validate the specification before committing changes
 
-**Task lists:**
+**Explanation:**
+
+* **Modular Organization:** Breaking the OpenAPI specification into separate files makes it easier to maintain, review, and collaborate on API documentation. Each path and component can be edited independently.
+* **Consistent Naming:** Following established naming conventions ensures predictability and makes it easier for team members to locate and reference specific API definitions.
+* **Automated Validation:** Regular testing with `npm test` catches specification errors early, ensuring the API documentation remains valid and can be used reliably by code generation tools and API consumers.
+* **Version Control Friendly:** Separate files result in cleaner diffs and reduce merge conflicts when multiple team members are working on different parts of the API specification.
+
+## 17. Use Project Lombok
+* Use Lombok to reduce boilerplate code.
+* Enable annotation processing for your IDE to generate boilerplate code for you.
+* When adding builder to a class, if the class extends a parent class, add `@SuperBuilder` annotation instead of `@Builder` annotation.
+
+## 18. Use Mapstruct for Type Conversions
+* Use Mapstruct to convert between entity objects and DTOs.
+* Use `@Mapper` to configure the mapping between the two classes.
+* Use `@Mapping` to configure the mapping between the two fields.
+* After modifying a Mapper, recompile the project to generate the new Mapper implementation.
+* Use Mappers to update existing entities.
+
+## 17. Task lists
 * Task lists must be enumerated and have a placeholder [] for marking as done [x] upon task completion.
-**Task List Structure:**
+* **Task List Structure:**
 ```
 # Heading description
 
@@ -289,10 +310,3 @@ openapi/
 - [] 2.1.4 Task 4
 
 ```
-
-**Explanation:**
-
-* **Modular Organization:** Breaking the OpenAPI specification into separate files makes it easier to maintain, review, and collaborate on API documentation. Each path and component can be edited independently.
-* **Consistent Naming:** Following established naming conventions ensures predictability and makes it easier for team members to locate and reference specific API definitions.
-* **Automated Validation:** Regular testing with `npm test` catches specification errors early, ensuring the API documentation remains valid and can be used reliably by code generation tools and API consumers.
-* **Version Control Friendly:** Separate files result in cleaner diffs and reduce merge conflicts when multiple team members are working on different parts of the API specification.
