@@ -279,7 +279,7 @@ openapi/
 * After modifying a Mapper, recompile the project to generate the new Mapper implementation.
 * Use Mappers to update existing entities.
 
-## 17. Task lists
+## 19. Task lists
 * Task lists must be enumerated and have a placeholder [] for marking as done [x] upon task completion.
 * **Task List Structure:**
 ```
