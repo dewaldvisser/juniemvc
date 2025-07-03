@@ -279,7 +279,11 @@ openapi/
 * After modifying a Mapper, recompile the project to generate the new Mapper implementation.
 * Use Mappers to update existing entities.
 
-## 19. Task lists
+## 19. Service Operations
+* When updating existing entities, use Mappers to update existing entities. The entity should be fetched from the database
+  and then updated using the mapper prior to saving the entity back to the database.
+
+## 20. Task lists
 * Task lists must be enumerated and have a placeholder [] for marking as done [x] upon task completion.
 * **Task List Structure:**
 ```
