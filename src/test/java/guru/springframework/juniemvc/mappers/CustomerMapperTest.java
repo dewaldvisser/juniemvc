@@ -38,7 +38,7 @@ class CustomerMapperTest {
                 .state("IL")
                 .postalCode("62701")
                 .createdDate(LocalDateTime.now())
-                .updateDate(LocalDateTime.now())
+                .updatedDate(LocalDateTime.now())
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -58,7 +58,7 @@ class CustomerMapperTest {
         assertThat(dto.state()).isEqualTo(entity.getState());
         assertThat(dto.postalCode()).isEqualTo(entity.getPostalCode());
         assertThat(dto.createdDate()).isEqualTo(entity.getCreatedDate());
-        assertThat(dto.updateDate()).isEqualTo(entity.getUpdateDate());
+        assertThat(dto.updatedDate()).isEqualTo(entity.getUpdatedDate());
     }
 
     @Test
@@ -95,7 +95,7 @@ class CustomerMapperTest {
         assertThat(entity.getState()).isEqualTo(dto.state());
         assertThat(entity.getPostalCode()).isEqualTo(dto.postalCode());
         assertThat(entity.getCreatedDate()).isNull(); // Should be ignored
-        assertThat(entity.getUpdateDate()).isNull(); // Should be ignored
+        assertThat(entity.getUpdatedDate()).isNull(); // Should be ignored
         assertThat(entity.getBeerOrders()).isNotNull(); // Should be initialized as empty collection
     }
 
@@ -129,7 +129,7 @@ class CustomerMapperTest {
         assertThat(entity.getState()).isEqualTo(command.state());
         assertThat(entity.getPostalCode()).isEqualTo(command.postalCode());
         assertThat(entity.getCreatedDate()).isNull(); // Should be ignored
-        assertThat(entity.getUpdateDate()).isNull(); // Should be ignored
+        assertThat(entity.getUpdatedDate()).isNull(); // Should be ignored
         assertThat(entity.getBeerOrders()).isNotNull(); // Should be initialized as empty collection
     }
 
@@ -163,7 +163,7 @@ class CustomerMapperTest {
         assertThat(entity.getState()).isEqualTo(command.state());
         assertThat(entity.getPostalCode()).isEqualTo(command.postalCode());
         assertThat(entity.getCreatedDate()).isNull(); // Should be ignored
-        assertThat(entity.getUpdateDate()).isNull(); // Should be ignored
+        assertThat(entity.getUpdatedDate()).isNull(); // Should be ignored
         assertThat(entity.getBeerOrders()).isNotNull(); // Should be initialized as empty collection
     }
 
@@ -226,7 +226,7 @@ class CustomerMapperTest {
                 .state("TX")
                 .postalCode("12345")
                 .createdDate(LocalDateTime.now().minusDays(1))
-                .updateDate(LocalDateTime.now().minusDays(1))
+                .updatedDate(LocalDateTime.now().minusDays(1))
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -242,7 +242,7 @@ class CustomerMapperTest {
         );
 
         LocalDateTime originalCreatedDate = existingEntity.getCreatedDate();
-        LocalDateTime originalUpdateDate = existingEntity.getUpdateDate();
+        LocalDateTime originalUpdateDate = existingEntity.getUpdatedDate();
 
         // When
         customerMapper.updateEntityFromCommand(command, existingEntity);
@@ -259,7 +259,7 @@ class CustomerMapperTest {
         assertThat(existingEntity.getState()).isEqualTo("FL"); // Should be updated
         assertThat(existingEntity.getPostalCode()).isEqualTo("54321"); // Should be updated
         assertThat(existingEntity.getCreatedDate()).isEqualTo(originalCreatedDate); // Should not change
-        assertThat(existingEntity.getUpdateDate()).isEqualTo(originalUpdateDate); // Should not change
+        assertThat(existingEntity.getUpdatedDate()).isEqualTo(originalUpdateDate); // Should not change
         assertThat(existingEntity.getBeerOrders()).isNotNull(); // Should not change
     }
 
@@ -278,7 +278,7 @@ class CustomerMapperTest {
                 .state("TX")
                 .postalCode("12345")
                 .createdDate(LocalDateTime.now().minusDays(1))
-                .updateDate(LocalDateTime.now().minusDays(1))
+                .updatedDate(LocalDateTime.now().minusDays(1))
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -298,7 +298,7 @@ class CustomerMapperTest {
         );
 
         LocalDateTime originalCreatedDate = existingEntity.getCreatedDate();
-        LocalDateTime originalUpdateDate = existingEntity.getUpdateDate();
+        LocalDateTime originalUpdateDate = existingEntity.getUpdatedDate();
 
         // When
         customerMapper.updateEntityFromDto(dto, existingEntity);
@@ -315,7 +315,7 @@ class CustomerMapperTest {
         assertThat(existingEntity.getState()).isEqualTo("CA"); // Should be updated
         assertThat(existingEntity.getPostalCode()).isEqualTo("67890"); // Should be updated
         assertThat(existingEntity.getCreatedDate()).isEqualTo(originalCreatedDate); // Should not change
-        assertThat(existingEntity.getUpdateDate()).isEqualTo(originalUpdateDate); // Should not change
+        assertThat(existingEntity.getUpdatedDate()).isEqualTo(originalUpdateDate); // Should not change
         assertThat(existingEntity.getBeerOrders()).isNotNull(); // Should not change
     }
 

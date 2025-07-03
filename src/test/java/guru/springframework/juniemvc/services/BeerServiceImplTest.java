@@ -63,7 +63,7 @@ class BeerServiceImplTest {
                 .price(new BigDecimal("12.99"))
                 .quantityOnHand(100)
                 .createdDate(now)
-                .updateDate(now)
+                .updatedDate(now)
                 .build();
 
         testBeer2 = Beer.builder()
@@ -75,7 +75,7 @@ class BeerServiceImplTest {
                 .price(new BigDecimal("14.99"))
                 .quantityOnHand(200)
                 .createdDate(now)
-                .updateDate(now)
+                .updatedDate(now)
                 .build();
 
         testBeers = Arrays.asList(testBeer, testBeer2);
@@ -190,7 +190,7 @@ class BeerServiceImplTest {
                 .price(new BigDecimal("9.99"))
                 .quantityOnHand(50)
                 .createdDate(now)
-                .updateDate(now)
+                .updatedDate(now)
                 .build();
 
         BeerDto savedBeerDto = new BeerDto(
@@ -255,7 +255,7 @@ class BeerServiceImplTest {
                 .price(new BigDecimal("13.99"))
                 .quantityOnHand(120)
                 .createdDate(now)
-                .updateDate(now)
+                .updatedDate(now)
                 .build();
 
         BeerDto updatedBeerDto = new BeerDto(

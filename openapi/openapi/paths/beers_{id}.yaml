@@ -32,7 +32,7 @@ get:
             quantityOnHand: 50
             price: 12.99
             createdDate: "2023-01-15T10:30:00"
-            updateDate: "2023-01-20T14:45:00"
+            updatedDate: "2023-01-20T14:45:00"
     '404':
       description: Beer not found
       content:
@@ -43,7 +43,7 @@ put:
   tags:
     - Beer
   summary: Update an existing beer
-  description: "Update an existing beer by its ID. All fields except ID, createdDate, and updateDate can be modified."
+  description: "Update an existing beer by its ID. All fields except ID, createdDate, and updatedDate can be modified."
   operationId: updateBeer
   security:
     - main_auth:
@@ -79,7 +79,7 @@ put:
             quantityOnHand: 75
             price: 13.99
             createdDate: "2023-01-15T10:30:00"
-            updateDate: "2023-01-22T16:20:00"
+            updatedDate: "2023-01-22T16:20:00"
     '400':
       description: Invalid input - validation errors
       content:

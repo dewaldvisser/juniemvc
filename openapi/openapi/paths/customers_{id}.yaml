@@ -35,7 +35,7 @@ get:
             state: "IL"
             postalCode: "62701"
             createdDate: "2023-01-15T10:30:00"
-            updateDate: "2023-01-20T14:45:00"
+            updatedDate: "2023-01-20T14:45:00"
     '404':
       description: Customer not found
       content:
@@ -46,7 +46,7 @@ put:
   tags:
     - Customer
   summary: Update an existing customer
-  description: "Update an existing customer by its ID. All fields except ID, createdDate, and updateDate can be modified."
+  description: "Update an existing customer by its ID. All fields except ID, createdDate, and updatedDate can be modified."
   operationId: updateCustomer
   security:
     - main_auth:
@@ -87,7 +87,7 @@ put:
             state: "IL"
             postalCode: "62701"
             createdDate: "2023-01-15T10:30:00"
-            updateDate: "2023-01-22T16:20:00"
+            updatedDate: "2023-01-22T16:20:00"
     '400':
       description: Invalid input - validation errors
       content:

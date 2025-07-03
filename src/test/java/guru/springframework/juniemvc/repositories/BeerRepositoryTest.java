@@ -177,7 +177,7 @@ class BeerRepositoryTest {
 
         // Then
         assertThat(savedBeer.getCreatedDate()).isNotNull();
-        assertThat(savedBeer.getUpdateDate()).isNotNull();
+        assertThat(savedBeer.getUpdatedDate()).isNotNull();
         assertThat(savedBeer.getVersion()).isEqualTo(0); // JPA version starts at 0
     }
 
@@ -186,7 +186,7 @@ class BeerRepositoryTest {
         // Given
         Beer savedBeer = beerRepository.save(testBeer1);
         entityManager.flush();
-        LocalDateTime originalUpdateDate = savedBeer.getUpdateDate();
+        LocalDateTime originalUpdateDate = savedBeer.getUpdatedDate();
         Integer originalVersion = savedBeer.getVersion();
 
         // Small delay to ensure timestamp difference
@@ -198,7 +198,7 @@ class BeerRepositoryTest {
         entityManager.flush();
 
         // Then
-        assertThat(updatedBeer.getUpdateDate()).isAfter(originalUpdateDate);
+        assertThat(updatedBeer.getUpdatedDate()).isAfter(originalUpdateDate);
         assertThat(updatedBeer.getVersion()).isGreaterThan(originalVersion);
         assertThat(updatedBeer.getBeerName()).isEqualTo("Updated Name");
     }
@@ -453,7 +453,7 @@ class BeerRepositoryTest {
         assertThat(retrievedBeer.getPrice()).isEqualTo(new BigDecimal("13.50"));
         assertThat(retrievedBeer.getQuantityOnHand()).isEqualTo(42);
         assertThat(retrievedBeer.getCreatedDate()).isNotNull();
-        assertThat(retrievedBeer.getUpdateDate()).isNotNull();
+        assertThat(retrievedBeer.getUpdatedDate()).isNotNull();
         assertThat(retrievedBeer.getVersion()).isNotNull();
     }
 }

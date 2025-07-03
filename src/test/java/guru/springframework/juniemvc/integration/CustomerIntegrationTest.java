@@ -72,7 +72,7 @@ class CustomerIntegrationTest {
         assertThat(createdCustomer.state()).isEqualTo("IL");
         assertThat(createdCustomer.postalCode()).isEqualTo("62701");
         assertThat(createdCustomer.createdDate()).isNotNull();
-        assertThat(createdCustomer.updateDate()).isNotNull();
+        assertThat(createdCustomer.updatedDate()).isNotNull();
 
         System.out.println("[DEBUG_LOG] Customer creation verification completed successfully");
     }
@@ -191,7 +191,7 @@ class CustomerIntegrationTest {
         assertThat(updatedCustomer.state()).isEqualTo("FL");
         assertThat(updatedCustomer.postalCode()).isEqualTo("33101");
         assertThat(updatedCustomer.createdDate()).isEqualTo(createdCustomer.createdDate());
-        assertThat(updatedCustomer.updateDate()).isAfterOrEqualTo(createdCustomer.updateDate());
+        assertThat(updatedCustomer.updatedDate()).isAfterOrEqualTo(createdCustomer.updatedDate());
 
         System.out.println("[DEBUG_LOG] Customer update verification completed successfully");
     }

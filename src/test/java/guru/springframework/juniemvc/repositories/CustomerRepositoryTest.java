@@ -77,7 +77,7 @@ class CustomerRepositoryTest {
         assertThat(savedCustomer.getName()).isEqualTo("Test Customer");
         assertThat(savedCustomer.getEmail()).isEqualTo("test@example.com");
         assertThat(savedCustomer.getCreatedDate()).isNotNull();
-        assertThat(savedCustomer.getUpdateDate()).isNotNull();
+        assertThat(savedCustomer.getUpdatedDate()).isNotNull();
     }
 
     @Test
@@ -116,7 +116,7 @@ class CustomerRepositoryTest {
                 .build();
         Customer savedCustomer = customerRepository.save(customer);
         entityManager.flush();
-        LocalDateTime originalUpdateDate = savedCustomer.getUpdateDate();
+        LocalDateTime originalUpdateDate = savedCustomer.getUpdatedDate();
 
         // Small delay to ensure timestamp difference
         Thread.sleep(10);
@@ -130,7 +130,7 @@ class CustomerRepositoryTest {
         // Then
         assertThat(updatedCustomer.getName()).isEqualTo("Updated Name");
         assertThat(updatedCustomer.getEmail()).isEqualTo("updated@example.com");
-        assertThat(updatedCustomer.getUpdateDate()).isAfter(originalUpdateDate);
+        assertThat(updatedCustomer.getUpdatedDate()).isAfter(originalUpdateDate);
     }
 
     @Test
@@ -240,9 +240,9 @@ class CustomerRepositoryTest {
 
         // Then
         assertThat(savedCustomer.getCreatedDate()).isNotNull();
-        assertThat(savedCustomer.getUpdateDate()).isNotNull();
+        assertThat(savedCustomer.getUpdatedDate()).isNotNull();
         assertThat(savedCustomer.getCreatedDate()).isBeforeOrEqualTo(LocalDateTime.now());
-        assertThat(savedCustomer.getUpdateDate()).isBeforeOrEqualTo(LocalDateTime.now());
+        assertThat(savedCustomer.getUpdatedDate()).isBeforeOrEqualTo(LocalDateTime.now());
     }
 
     @Test
@@ -259,7 +259,7 @@ class CustomerRepositoryTest {
         Customer savedCustomer = customerRepository.save(customer);
         entityManager.flush();
         Integer originalVersion = savedCustomer.getVersion();
-        LocalDateTime originalUpdateDate = savedCustomer.getUpdateDate();
+        LocalDateTime originalUpdateDate = savedCustomer.getUpdatedDate();
 
         // Small delay to ensure timestamp difference
         Thread.sleep(10);
@@ -271,7 +271,7 @@ class CustomerRepositoryTest {
 
         // Then
         assertThat(updatedCustomer.getVersion()).isGreaterThan(originalVersion);
-        assertThat(updatedCustomer.getUpdateDate()).isAfter(originalUpdateDate);
+        assertThat(updatedCustomer.getUpdatedDate()).isAfter(originalUpdateDate);
     }
 
     @Test
@@ -456,6 +456,6 @@ class CustomerRepositoryTest {
         assertThat(customer1.getState()).isEqualTo("UT");
         assertThat(customer1.getPostalCode()).isEqualTo("84101");
         assertThat(customer1.getCreatedDate()).isNotNull();
-        assertThat(customer1.getUpdateDate()).isNotNull();
+        assertThat(customer1.getUpdatedDate()).isNotNull();
     }
 }

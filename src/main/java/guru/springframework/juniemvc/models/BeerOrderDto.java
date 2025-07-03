@@ -34,7 +34,7 @@ public record BeerOrderDto(
 
         // Read only
         LocalDateTime createdDate,
-        LocalDateTime updateDate,
+        LocalDateTime updatedDate,
 
         @Valid
         Set<BeerOrderLineDto> beerOrderLines

@@ -40,7 +40,7 @@ put:
             paymentAmount: 45.99
             status: "PAID"
             createdDate: "2023-01-15T10:30:00"
-            updateDate: "2023-01-15T11:00:00"
+            updatedDate: "2023-01-15T11:00:00"
             beerOrderLines:
               - id: 1
                 version: 1
@@ -49,7 +49,7 @@ put:
                 quantityAllocated: 0
                 status: "NEW"
                 createdDate: "2023-01-15T10:30:00"
-                updateDate: "2023-01-15T10:30:00"
+                updatedDate: "2023-01-15T10:30:00"
     '400':
       description: Invalid input - validation errors or invalid status transition
       content:

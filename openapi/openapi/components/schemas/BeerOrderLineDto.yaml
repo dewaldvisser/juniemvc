@@ -45,7 +45,7 @@ properties:
     format: date-time
     readOnly: true
     example: "2023-01-15T10:30:00"
-  updateDate:
+  updatedDate:
     description: "Date and time when the order line was last updated (read-only)"
     type: string
     format: date-time

@@ -13,7 +13,7 @@ public record CustomerDto(
         // Read only
         Integer id,
         Integer version,
-        
+
         @NotBlank(message = "Customer name is required")
         @Size(max = 255, message = "Customer name must not exceed 255 characters")
         String name,
@@ -46,6 +46,6 @@ public record CustomerDto(
 
         // Read only
         LocalDateTime createdDate,
-        LocalDateTime updateDate
+        LocalDateTime updatedDate
 ) {
 }

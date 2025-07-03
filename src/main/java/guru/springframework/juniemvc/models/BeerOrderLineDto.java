@@ -14,24 +14,24 @@ public record BeerOrderLineDto(
         // Read only
         Integer id,
         Integer version,
-        
+
         @NotNull(message = "Beer ID is required")
         Integer beerId,
-        
+
         BeerDto beer,
-        
+
         @NotNull(message = "Order quantity is required")
         @Positive(message = "Order quantity must be positive")
         Integer orderQuantity,
-        
+
         @PositiveOrZero(message = "Quantity allocated cannot be negative")
         Integer quantityAllocated,
-        
+
         @NotBlank(message = "Status is required")
         String status,
 
         // Read only
         LocalDateTime createdDate,
-        LocalDateTime updateDate
+        LocalDateTime updatedDate
 ) {
 }

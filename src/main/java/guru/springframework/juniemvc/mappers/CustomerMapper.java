@@ -29,7 +29,7 @@ public interface CustomerMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     @Mapping(target = "beerOrders", ignore = true)
     Customer toEntity(CustomerDto dto);
 
@@ -41,7 +41,7 @@ public interface CustomerMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     @Mapping(target = "beerOrders", ignore = true)
     Customer toEntity(CreateCustomerCommand command);
 
@@ -53,7 +53,7 @@ public interface CustomerMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     @Mapping(target = "beerOrders", ignore = true)
     Customer toEntity(UpdateCustomerCommand command);
 
@@ -72,7 +72,7 @@ public interface CustomerMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     @Mapping(target = "beerOrders", ignore = true)
     void updateEntityFromCommand(UpdateCustomerCommand command, @MappingTarget Customer entity);
 
@@ -84,7 +84,7 @@ public interface CustomerMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     @Mapping(target = "beerOrders", ignore = true)
     void updateEntityFromDto(CustomerDto dto, @MappingTarget Customer entity);
 }

@@ -74,7 +74,7 @@ public class BeerController {
                             beerDto.quantityOnHand(),
                             beerDto.price(),
                             beerDto.createdDate(),
-                            beerDto.updateDate()
+                            beerDto.updatedDate()
                     );
 
                     BeerDto savedBeerDto = beerService.saveBeer(updatedBeerDto);

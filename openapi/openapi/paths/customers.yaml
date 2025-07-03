@@ -29,7 +29,7 @@ get:
               state: "IL"
               postalCode: "62701"
               createdDate: "2023-01-15T10:30:00"
-              updateDate: "2023-01-20T14:45:00"
+              updatedDate: "2023-01-20T14:45:00"
             - id: 2
               version: 1
               name: "Jane Smith"
@@ -40,7 +40,7 @@ get:
               state: "IL"
               postalCode: "60601"
               createdDate: "2023-01-16T11:30:00"
-              updateDate: "2023-01-21T15:45:00"
+              updatedDate: "2023-01-21T15:45:00"
     '401':
       description: Unauthorized - authentication required
       content:
@@ -51,7 +51,7 @@ post:
   tags:
     - Customer
   summary: Create a new customer
-  description: "Create a new customer in the system. The ID, version, createdDate, and updateDate fields will be automatically generated and should not be provided in the request."
+  description: "Create a new customer in the system. The ID, version, createdDate, and updatedDate fields will be automatically generated and should not be provided in the request."
   operationId: createCustomer
   security:
     - main_auth:
@@ -92,7 +92,7 @@ post:
             state: "IL"
             postalCode: "61602"
             createdDate: "2023-01-22T09:15:00"
-            updateDate: "2023-01-22T09:15:00"
+            updatedDate: "2023-01-22T09:15:00"
     '400':
       description: Invalid input - validation errors
       content:

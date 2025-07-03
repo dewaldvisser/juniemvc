@@ -50,7 +50,7 @@ class BeerOrderLineMapperTest {
                 .quantityAllocated(2)
                 .status("PENDING")
                 .createdDate(LocalDateTime.now())
-                .updateDate(LocalDateTime.now())
+                .updatedDate(LocalDateTime.now())
                 .build();
 
         // When
@@ -68,7 +68,7 @@ class BeerOrderLineMapperTest {
         assertThat(dto.quantityAllocated()).isEqualTo(entity.getQuantityAllocated());
         assertThat(dto.status()).isEqualTo(entity.getStatus());
         assertThat(dto.createdDate()).isEqualTo(entity.getCreatedDate());
-        assertThat(dto.updateDate()).isEqualTo(entity.getUpdateDate());
+        assertThat(dto.updatedDate()).isEqualTo(entity.getUpdatedDate());
     }
 
     @Test
@@ -99,7 +99,7 @@ class BeerOrderLineMapperTest {
         assertThat(entity.getQuantityAllocated()).isEqualTo(dto.quantityAllocated());
         assertThat(entity.getStatus()).isEqualTo(dto.status());
         assertThat(entity.getCreatedDate()).isNull(); // Should be ignored
-        assertThat(entity.getUpdateDate()).isNull(); // Should be ignored
+        assertThat(entity.getUpdatedDate()).isNull(); // Should be ignored
     }
 
     @Test
@@ -120,7 +120,7 @@ class BeerOrderLineMapperTest {
         assertThat(entity.getQuantityAllocated()).isEqualTo(0); // Should be set to constant
         assertThat(entity.getStatus()).isEqualTo("PENDING"); // Should be set to constant
         assertThat(entity.getCreatedDate()).isNull(); // Should be ignored
-        assertThat(entity.getUpdateDate()).isNull(); // Should be ignored
+        assertThat(entity.getUpdatedDate()).isNull(); // Should be ignored
     }
 
     @Test
@@ -197,7 +197,7 @@ class BeerOrderLineMapperTest {
                 .quantityAllocated(1)
                 .status("PENDING")
                 .createdDate(LocalDateTime.now().minusDays(1))
-                .updateDate(LocalDateTime.now().minusDays(1))
+                .updatedDate(LocalDateTime.now().minusDays(1))
                 .build();
 
         BeerOrderLineDto dto = new BeerOrderLineDto(
@@ -213,7 +213,7 @@ class BeerOrderLineMapperTest {
         );
 
         LocalDateTime originalCreatedDate = existingEntity.getCreatedDate();
-        LocalDateTime originalUpdateDate = existingEntity.getUpdateDate();
+        LocalDateTime originalUpdatedDate = existingEntity.getUpdatedDate();
 
         // When
         beerOrderLineMapper.updateEntityFromDto(dto, existingEntity);
@@ -227,7 +227,7 @@ class BeerOrderLineMapperTest {
         assertThat(existingEntity.getQuantityAllocated()).isEqualTo(5); // Should be updated
         assertThat(existingEntity.getStatus()).isEqualTo("ALLOCATED"); // Should be updated
         assertThat(existingEntity.getCreatedDate()).isEqualTo(originalCreatedDate); // Should not change
-        assertThat(existingEntity.getUpdateDate()).isEqualTo(originalUpdateDate); // Should not change
+        assertThat(existingEntity.getUpdatedDate()).isEqualTo(originalUpdatedDate); // Should not change
     }
 
     @Test

@@ -31,7 +31,7 @@ public interface BeerOrderLineMapper {
     @Mapping(target = "beerOrder", ignore = true)
     @Mapping(target = "beer", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     BeerOrderLine toEntity(BeerOrderLineDto dto);
 
     /**
@@ -46,7 +46,7 @@ public interface BeerOrderLineMapper {
     @Mapping(target = "quantityAllocated", constant = "0")
     @Mapping(target = "status", constant = "PENDING")
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     BeerOrderLine toEntity(CreateBeerOrderLineCommand command);
 
     /**
@@ -66,6 +66,6 @@ public interface BeerOrderLineMapper {
     @Mapping(target = "beerOrder", ignore = true)
     @Mapping(target = "beer", ignore = true)
     @Mapping(target = "createdDate", ignore = true)
-    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "updatedDate", ignore = true)
     void updateEntityFromDto(BeerOrderLineDto dto, @MappingTarget BeerOrderLine entity);
 }

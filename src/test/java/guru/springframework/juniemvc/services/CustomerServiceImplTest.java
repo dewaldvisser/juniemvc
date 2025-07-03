@@ -67,7 +67,7 @@ class CustomerServiceImplTest {
                 .state("IL")
                 .postalCode("62701")
                 .createdDate(now)
-                .updateDate(now)
+                .updatedDate(now)
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -82,7 +82,7 @@ class CustomerServiceImplTest {
                 .state("IL")
                 .postalCode("60601")
                 .createdDate(now)
-                .updateDate(now)
+                .updatedDate(now)
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -250,7 +250,7 @@ class CustomerServiceImplTest {
                 .state("CO")
                 .postalCode("80201")
                 .createdDate(LocalDateTime.now())
-                .updateDate(LocalDateTime.now())
+                .updatedDate(LocalDateTime.now())
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -301,7 +301,7 @@ class CustomerServiceImplTest {
                 .state("CA")
                 .postalCode("90210")
                 .createdDate(testCustomer.getCreatedDate())
-                .updateDate(LocalDateTime.now())
+                .updatedDate(LocalDateTime.now())
                 .beerOrders(new HashSet<>())
                 .build();
 
@@ -574,7 +574,7 @@ class CustomerServiceImplTest {
                 .state("TX")
                 .postalCode("12345")
                 .createdDate(LocalDateTime.now())
-                .updateDate(LocalDateTime.now())
+                .updatedDate(LocalDateTime.now())
                 .beerOrders(new HashSet<>())
                 .build();
 

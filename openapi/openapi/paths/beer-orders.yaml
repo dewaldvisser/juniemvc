@@ -32,7 +32,7 @@ get:
               paymentAmount: 45.99
               status: "NEW"
               createdDate: "2023-01-15T10:30:00"
-              updateDate: "2023-01-15T10:30:00"
+              updatedDate: "2023-01-15T10:30:00"
               beerOrderLines:
                 - id: 1
                   beerId: 1
@@ -45,7 +45,7 @@ get:
               paymentAmount: 23.99
               status: "PAID"
               createdDate: "2023-01-16T11:30:00"
-              updateDate: "2023-01-16T12:00:00"
+              updatedDate: "2023-01-16T12:00:00"
               beerOrderLines:
                 - id: 2
                   beerId: 2
@@ -62,7 +62,7 @@ post:
   tags:
     - Beer Order
   summary: Create a new beer order
-  description: "Create a new beer order in the system. The ID, version, createdDate, updateDate, and payment amount will be automatically calculated and should not be provided in the request."
+  description: "Create a new beer order in the system. The ID, version, createdDate, updatedDate, and payment amount will be automatically calculated and should not be provided in the request."
   operationId: createBeerOrder
   security:
     - main_auth:
@@ -96,7 +96,7 @@ post:
             paymentAmount: 34.97
             status: "NEW"
             createdDate: "2023-01-22T09:15:00"
-            updateDate: "2023-01-22T09:15:00"
+            updatedDate: "2023-01-22T09:15:00"
             beerOrderLines:
               - id: 3
                 beerId: 1

@@ -48,7 +48,7 @@ properties:
     format: date-time
     readOnly: true
     example: "2023-01-15T10:30:00"
-  updateDate:
+  updatedDate:
     description: "Date and time when the beer was last updated (read-only)"
     type: string
     format: date-time

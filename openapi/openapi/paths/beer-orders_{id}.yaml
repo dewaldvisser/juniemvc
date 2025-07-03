@@ -31,7 +31,7 @@ get:
             paymentAmount: 45.99
             status: "NEW"
             createdDate: "2023-01-15T10:30:00"
-            updateDate: "2023-01-15T10:30:00"
+            updatedDate: "2023-01-15T10:30:00"
             beerOrderLines:
               - id: 1
                 version: 1
@@ -47,7 +47,7 @@ get:
                 quantityAllocated: 0
                 status: "NEW"
                 createdDate: "2023-01-15T10:30:00"
-                updateDate: "2023-01-15T10:30:00"
+                updatedDate: "2023-01-15T10:30:00"
               - id: 2
                 version: 1
                 beerId: 2
@@ -62,7 +62,7 @@ get:
                 quantityAllocated: 0
                 status: "NEW"
                 createdDate: "2023-01-15T10:30:00"
-                updateDate: "2023-01-15T10:30:00"
+                updatedDate: "2023-01-15T10:30:00"
     '404':
       description: Beer order not found
       content:
