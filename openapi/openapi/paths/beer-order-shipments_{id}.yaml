@@ -1,0 +1,139 @@
+get:
+  tags:
+    - Beer Order Shipment
+  summary: Get beer order shipment by ID
+  description: "Retrieve a specific beer order shipment by its unique identifier."
+  operationId: getBeerOrderShipmentById
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  parameters:
+    - name: id
+      in: path
+      description: "Unique identifier of the beer order shipment"
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  responses:
+    '200':
+      description: Successfully retrieved the beer order shipment
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderShipmentDto.yaml'
+          example:
+            id: 1
+            version: 1
+            shipmentDate: "2023-01-22T09:00:00"
+            carrier: "FedEx"
+            trackingNumber: "1234567890"
+            beerOrderId: 1
+            createdDate: "2023-01-22T08:30:00"
+            updatedDate: "2023-01-22T08:30:00"
+    '404':
+      description: Beer order shipment not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '400':
+      description: Invalid shipment ID
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+put:
+  tags:
+    - Beer Order Shipment
+  summary: Update beer order shipment by ID
+  description: "Update a specific beer order shipment by its unique identifier."
+  operationId: updateBeerOrderShipment
+  security:
+    - main_auth:
+        - 'write:beer-order-shipments'
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      description: "Unique identifier of the beer order shipment to update"
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  requestBody:
+    description: "Beer order shipment data to update"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/UpdateBeerOrderShipmentCommand.yaml'
+        example:
+          shipmentDate: "2023-01-22T10:00:00"
+          carrier: "UPS"
+          trackingNumber: "0987654321"
+  responses:
+    '200':
+      description: Successfully updated the beer order shipment
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderShipmentDto.yaml'
+          example:
+            id: 1
+            version: 2
+            shipmentDate: "2023-01-22T10:00:00"
+            carrier: "UPS"
+            trackingNumber: "0987654321"
+            beerOrderId: 1
+            createdDate: "2023-01-22T08:30:00"
+            updatedDate: "2023-01-22T10:15:00"
+    '400':
+      description: Invalid input - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '404':
+      description: Beer order shipment not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+delete:
+  tags:
+    - Beer Order Shipment
+  summary: Delete beer order shipment by ID
+  description: "Delete a specific beer order shipment by its unique identifier."
+  operationId: deleteBeerOrderShipment
+  security:
+    - main_auth:
+        - 'write:beer-order-shipments'
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      description: "Unique identifier of the beer order shipment to delete"
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  responses:
+    '204':
+      description: Successfully deleted the beer order shipment
+    '404':
+      description: Beer order shipment not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '400':
+      description: Invalid shipment ID
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'

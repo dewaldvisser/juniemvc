@@ -23,11 +23,13 @@ public class Customer extends BaseEntity {
 
     private String email;
 
+    @Column(name = "phone_number")
     private String phoneNumber;
 
-    @Column(nullable = false)
+    @Column(name = "address_line_1", nullable = false)
     private String addressLine1;
 
+    @Column(name = "address_line_2")
     private String addressLine2;
 
     @Column(nullable = false)
@@ -36,7 +38,7 @@ public class Customer extends BaseEntity {
     @Column(nullable = false)
     private String state;
 
-    @Column(nullable = false)
+    @Column(name = "postal_code", nullable = false)
     private String postalCode;
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)

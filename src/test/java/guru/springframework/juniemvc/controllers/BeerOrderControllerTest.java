@@ -49,7 +49,7 @@ class BeerOrderControllerTest {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
                 1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
-                LocalDateTime.now(), LocalDateTime.now(), Set.of()
+                LocalDateTime.now(), LocalDateTime.now(), Set.of(), Set.of()
         );
         List<BeerOrderDto> orders = List.of(orderDto);
 
@@ -73,7 +73,7 @@ class BeerOrderControllerTest {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
                 1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
-                LocalDateTime.now(), LocalDateTime.now(), Set.of()
+                LocalDateTime.now(), LocalDateTime.now(), Set.of(), Set.of()
         );
         List<BeerOrderDto> orders = List.of(orderDto);
 
@@ -96,7 +96,7 @@ class BeerOrderControllerTest {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
                 1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
-                LocalDateTime.now(), LocalDateTime.now(), Set.of()
+                LocalDateTime.now(), LocalDateTime.now(), Set.of(), Set.of()
         );
 
         when(beerOrderService.getBeerOrderById(1)).thenReturn(Optional.of(orderDto));
@@ -132,7 +132,7 @@ class BeerOrderControllerTest {
 
         BeerOrderDto createdOrder = new BeerOrderDto(
                 1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
-                LocalDateTime.now(), LocalDateTime.now(), Set.of()
+                LocalDateTime.now(), LocalDateTime.now(), Set.of(), Set.of()
         );
 
         when(beerOrderService.createBeerOrder(any(CreateBeerOrderCommand.class))).thenReturn(createdOrder);
@@ -249,7 +249,7 @@ class BeerOrderControllerTest {
         // Given
         BeerOrderDto updatedOrder = new BeerOrderDto(
                 1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "CONFIRMED",
-                LocalDateTime.now(), LocalDateTime.now(), Set.of()
+                LocalDateTime.now(), LocalDateTime.now(), Set.of(), Set.of()
         );
 
         when(beerOrderService.updateBeerOrderStatus(1, "CONFIRMED")).thenReturn(updatedOrder);
@@ -396,7 +396,7 @@ class BeerOrderControllerTest {
         // Given
         BeerOrderDto orderDto = new BeerOrderDto(
                 1, 1, "CUSTOMER-123", null, new BigDecimal("25.98"), "PENDING",
-                LocalDateTime.now(), LocalDateTime.now(), Set.of()
+                LocalDateTime.now(), LocalDateTime.now(), Set.of(), Set.of()
         );
         List<BeerOrderDto> orders = List.of(orderDto);
 

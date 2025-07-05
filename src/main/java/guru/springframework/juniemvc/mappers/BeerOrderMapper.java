@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * MapStruct mapper for BeerOrder entity and DTOs
  */
-@Mapper(componentModel = "spring", uses = {BeerOrderLineMapper.class})
+@Mapper(componentModel = "spring", uses = {BeerOrderLineMapper.class, BeerOrderShipmentMapper.class})
 public interface BeerOrderMapper {
 
     /**
@@ -44,6 +44,8 @@ public interface BeerOrderMapper {
     @Mapping(target = "status", constant = "PENDING")
     @Mapping(target = "createdDate", ignore = true)
     @Mapping(target = "updatedDate", ignore = true)
+    @Mapping(target = "customer", ignore = true)
+    @Mapping(target = "beerOrderShipments", ignore = true)
     @Mapping(target = "beerOrderLines", source = "orderLines")
     BeerOrder toEntity(CreateBeerOrderCommand command);
 

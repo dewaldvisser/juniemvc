@@ -86,6 +86,7 @@ class BeerOrderServiceImplTest {
                 "PENDING",
                 LocalDateTime.now(),
                 LocalDateTime.now(),
+                Set.of(),
                 Set.of()
         );
 

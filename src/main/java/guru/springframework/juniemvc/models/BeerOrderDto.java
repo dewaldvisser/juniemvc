@@ -37,6 +37,9 @@ public record BeerOrderDto(
         LocalDateTime updatedDate,
 
         @Valid
-        Set<BeerOrderLineDto> beerOrderLines
+        Set<BeerOrderLineDto> beerOrderLines,
+
+        @Valid
+        Set<BeerOrderShipmentDto> beerOrderShipments
 ) {
 }

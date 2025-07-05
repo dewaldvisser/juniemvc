@@ -39,11 +39,14 @@ tags:
     description: "Operations for managing beer orders and order processing."
   - name: Customer
     description: "Operations for managing customer data and information."
+  - name: Beer Order Shipment
+    description: "Operations for managing beer order shipments and tracking."
 x-tagGroups:
   - name: Beer Management
     tags:
       - Beer
       - Beer Order
+      - Beer Order Shipment
       - Customer
 servers:
   - url: http://localhost:8080/api/v1
@@ -69,6 +72,10 @@ paths:
     $ref: 'paths/customers.yaml'
   '/customers/{id}':
     $ref: 'paths/customers_{id}.yaml'
+  '/beer-order-shipments':
+    $ref: 'paths/beer-order-shipments.yaml'
+  '/beer-order-shipments/{id}':
+    $ref: 'paths/beer-order-shipments_{id}.yaml'
 components:
   securitySchemes:
     main_auth:
@@ -80,6 +87,8 @@ components:
           scopes:
             'read:users': read user info
             'write:users': modify or remove users
+            'write:beer-orders': create and modify beer orders
+            'write:beer-order-shipments': create and modify beer order shipments
     api_key:
       description: "Example description text of the API key scheme."
       type: apiKey

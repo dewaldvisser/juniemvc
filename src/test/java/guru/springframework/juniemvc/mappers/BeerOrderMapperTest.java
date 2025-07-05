@@ -111,6 +111,7 @@ class BeerOrderMapperTest {
                 "PENDING",
                 LocalDateTime.now(),
                 LocalDateTime.now(),
+                Set.of(),
                 Set.of()
         );
 
@@ -220,6 +221,7 @@ class BeerOrderMapperTest {
                 "CONFIRMED",
                 LocalDateTime.now(), // Should be ignored
                 LocalDateTime.now(), // Should be ignored
+                Set.of(),
                 Set.of()
         );
 

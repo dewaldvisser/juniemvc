@@ -1,0 +1,48 @@
+type: object
+required:
+  - shipmentDate
+  - carrier
+  - trackingNumber
+  - beerOrderId
+properties:
+  id:
+    description: "Unique identifier for the beer order shipment (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  version:
+    description: "Version number for optimistic locking (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  shipmentDate:
+    description: "Date and time when the shipment was sent"
+    type: string
+    format: date-time
+    example: "2023-01-22T09:00:00"
+  carrier:
+    description: "Name of the shipping carrier"
+    type: string
+    minLength: 1
+    example: "FedEx"
+  trackingNumber:
+    description: "Tracking number for the shipment"
+    type: string
+    minLength: 1
+    example: "1234567890"
+  beerOrderId:
+    description: "ID of the associated beer order"
+    type: integer
+    example: 1
+  createdDate:
+    description: "Date and time when the shipment was created (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-22T08:30:00"
+  updatedDate:
+    description: "Date and time when the shipment was last updated (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-22T09:15:00"
