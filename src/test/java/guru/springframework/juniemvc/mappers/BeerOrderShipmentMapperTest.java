@@ -108,15 +108,21 @@ class BeerOrderShipmentMapperTest {
     @Test
     void commandToEntity_ShouldMapCommandToEntity() {
         // Given
+        BeerOrder beerOrder = BeerOrder.builder()
+                .id(1)
+                .customerRef("CUSTOMER-123")
+                .build();
+
         CreateBeerOrderShipmentCommand command = new CreateBeerOrderShipmentCommand(
                 LocalDateTime.of(2023, 12, 1, 10, 0),
                 "FedEx",
                 "123456789",
-                1
+                beerOrder.getId()
         );
 
         // When
         BeerOrderShipment entity = beerOrderShipmentMapper.commandToEntity(command);
+        entity.setBeerOrder(beerOrder);
 
         // Then
         assertThat(entity).isNotNull();

@@ -8,11 +8,14 @@ import guru.springframework.juniemvc.models.BeerOrderShipmentDto;
 import guru.springframework.juniemvc.models.CreateBeerOrderShipmentCommand;
 import guru.springframework.juniemvc.models.UpdateBeerOrderShipmentCommand;
 import guru.springframework.juniemvc.repositories.BeerOrderRepository;
+import guru.springframework.juniemvc.repositories.BeerOrderShipmentRepository;
 import guru.springframework.juniemvc.repositories.BeerRepository;
 import guru.springframework.juniemvc.repositories.CustomerRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -31,8 +34,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Integration tests for BeerOrderShipment API endpoints
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Transactional
-@Rollback
 class BeerOrderShipmentIntegrationTest {
 
     @LocalServerPort
@@ -53,6 +54,9 @@ class BeerOrderShipmentIntegrationTest {
     @Autowired
     private BeerOrderRepository beerOrderRepository;
 
+    @Autowired
+    private BeerOrderShipmentRepository beerOrderShipmentRepository;
+
     private String baseUrl;
     private Customer testCustomer;
     private Beer testBeer;
@@ -71,7 +75,7 @@ class BeerOrderShipmentIntegrationTest {
                 .state("Test State")
                 .postalCode("12345")
                 .build();
-        testCustomer = customerRepository.save(testCustomer);
+        testCustomer = customerRepository.saveAndFlush(testCustomer);
 
         testBeer = Beer.builder()
                 .beerName("Test Beer")
@@ -80,7 +84,7 @@ class BeerOrderShipmentIntegrationTest {
                 .price(new BigDecimal("12.99"))
                 .quantityOnHand(100)
                 .build();
-        testBeer = beerRepository.save(testBeer);
+        testBeer = beerRepository.saveAndFlush(testBeer);
 
         testBeerOrder = BeerOrder.builder()
                 .customerRef("CUSTOMER-123")
@@ -88,7 +92,15 @@ class BeerOrderShipmentIntegrationTest {
                 .status("PENDING")
                 .customer(testCustomer)
                 .build();
-        testBeerOrder = beerOrderRepository.save(testBeerOrder);
+        testBeerOrder = beerOrderRepository.saveAndFlush(testBeerOrder);
+    }
+
+    @AfterEach
+    void tearDown() {
+        beerOrderShipmentRepository.deleteAll();
+        beerOrderRepository.deleteAll();
+        customerRepository.deleteAll();
+        beerRepository.deleteAll();
     }
 
     @Test
