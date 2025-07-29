@@ -34,3 +34,7 @@ build/
 
 ### Open API ###
 openapi/node_modules/
+
+### Mac OS ###
+.DS_Store
+*/.DS_Store
