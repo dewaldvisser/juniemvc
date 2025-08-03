@@ -37,8 +37,13 @@ properties:
   status:
     description: "Status of the order line item"
     type: string
-    minLength: 1
-    example: "NEW"
+    enum:
+      - CONFIRMED
+      - ALLOCATED
+      - SHIPPED
+      - DELIVERED
+      - CANCELLED
+    example: "CONFIRMED"
   createdDate:
     description: "Date and time when the order line was created (read-only)"
     type: string

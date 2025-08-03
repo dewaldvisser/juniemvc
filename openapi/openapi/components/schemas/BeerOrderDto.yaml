@@ -29,12 +29,12 @@ properties:
     description: "Current status of the beer order"
     type: string
     enum:
-      - NEW
-      - PAID
+      - PENDING
+      - CONFIRMED
+      - SHIPPED
+      - DELIVERED
       - CANCELLED
-      - INPROCESS
-      - COMPLETE
-    example: "NEW"
+    example: "PENDING"
   createdDate:
     description: "Date and time when the order was created (read-only)"
     type: string
@@ -56,8 +56,8 @@ properties:
       - beerId: 1
         orderQuantity: 2
         quantityAllocated: 0
-        status: "NEW"
+        status: "PENDING"
       - beerId: 2
         orderQuantity: 1
         quantityAllocated: 0
-        status: "NEW"
+        status: "PENDING"

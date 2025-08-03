@@ -25,7 +25,7 @@ put:
         schema:
           $ref: '../components/schemas/StatusUpdateRequest.yaml'
         example:
-          status: "PAID"
+          status: "CONFIRMED"
   responses:
     '200':
       description: Successfully updated the beer order status
@@ -38,7 +38,7 @@ put:
             version: 2
             customerRef: "CUSTOMER-123"
             paymentAmount: 45.99
-            status: "PAID"
+            status: "CONFIRMED"
             createdDate: "2023-01-15T10:30:00"
             updatedDate: "2023-01-15T11:00:00"
             beerOrderLines:
@@ -47,7 +47,7 @@ put:
                 beerId: 1
                 orderQuantity: 2
                 quantityAllocated: 0
-                status: "NEW"
+                status: "CONFIRMED"
                 createdDate: "2023-01-15T10:30:00"
                 updatedDate: "2023-01-15T10:30:00"
     '400':

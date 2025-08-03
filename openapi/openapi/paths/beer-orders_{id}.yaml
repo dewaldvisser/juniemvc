@@ -29,7 +29,7 @@ get:
             version: 1
             customerRef: "CUSTOMER-123"
             paymentAmount: 45.99
-            status: "NEW"
+            status: "PENDING"
             createdDate: "2023-01-15T10:30:00"
             updatedDate: "2023-01-15T10:30:00"
             beerOrderLines:
@@ -45,7 +45,7 @@ get:
                   price: 12.99
                 orderQuantity: 2
                 quantityAllocated: 0
-                status: "NEW"
+                status: "CONFIRMED"
                 createdDate: "2023-01-15T10:30:00"
                 updatedDate: "2023-01-15T10:30:00"
               - id: 2
@@ -60,7 +60,7 @@ get:
                   price: 11.99
                 orderQuantity: 1
                 quantityAllocated: 0
-                status: "NEW"
+                status: "CONFIRMED"
                 createdDate: "2023-01-15T10:30:00"
                 updatedDate: "2023-01-15T10:30:00"
     '404':

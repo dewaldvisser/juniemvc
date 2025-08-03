@@ -28,7 +28,7 @@ public record BeerOrderDto(
         @Positive(message = "Payment amount must be positive")
         BigDecimal paymentAmount,
 
-        // Enum status of the order, NEW, PAID, CANCELLED, INPROCESS, COMPLETE
+        // Enum status of the order, PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED
         @NotBlank(message = "Status is required")
         String status,
 

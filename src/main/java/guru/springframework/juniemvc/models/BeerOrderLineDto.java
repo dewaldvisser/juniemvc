@@ -27,6 +27,7 @@ public record BeerOrderLineDto(
         @PositiveOrZero(message = "Quantity allocated cannot be negative")
         Integer quantityAllocated,
 
+        // Enum status of the order line, CONFIRMED, ALLOCATED, SHIPPED, DELIVERED, CANCELLED
         @NotBlank(message = "Status is required")
         String status,
 

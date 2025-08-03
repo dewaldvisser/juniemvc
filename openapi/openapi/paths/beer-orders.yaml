@@ -30,7 +30,7 @@ get:
               version: 1
               customerRef: "CUSTOMER-123"
               paymentAmount: 45.99
-              status: "NEW"
+              status: "PENDING"
               createdDate: "2023-01-15T10:30:00"
               updatedDate: "2023-01-15T10:30:00"
               beerOrderLines:
@@ -38,12 +38,12 @@ get:
                   beerId: 1
                   orderQuantity: 2
                   quantityAllocated: 0
-                  status: "NEW"
+                  status: "CONFIRMED"
             - id: 2
               version: 1
               customerRef: "CUSTOMER-456"
               paymentAmount: 23.99
-              status: "PAID"
+              status: "CONFIRMED"
               createdDate: "2023-01-16T11:30:00"
               updatedDate: "2023-01-16T12:00:00"
               beerOrderLines:
@@ -94,7 +94,7 @@ post:
             version: 1
             customerRef: "CUSTOMER-789"
             paymentAmount: 34.97
-            status: "NEW"
+            status: "PENDING"
             createdDate: "2023-01-22T09:15:00"
             updatedDate: "2023-01-22T09:15:00"
             beerOrderLines:
@@ -102,12 +102,12 @@ post:
                 beerId: 1
                 orderQuantity: 2
                 quantityAllocated: 0
-                status: "NEW"
+                status: "CONFIRMED"
               - id: 4
                 beerId: 3
                 orderQuantity: 1
                 quantityAllocated: 0
-                status: "NEW"
+                status: "CONFIRMED"
     '400':
       description: Invalid input - validation errors
       content:

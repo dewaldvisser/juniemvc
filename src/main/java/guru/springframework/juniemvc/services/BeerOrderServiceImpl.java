@@ -38,6 +38,11 @@ public class BeerOrderServiceImpl implements BeerOrderService {
             "PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"
     );
 
+    // Valid order line statuses
+    private static final Set<String> VALID_LINE_STATUSES = Set.of(
+            "CONFIRMED", "ALLOCATED", "SHIPPED", "DELIVERED", "CANCELLED"
+    );
+
     // Valid status transitions
     private static final Set<List<String>> VALID_TRANSITIONS = Set.of(
             Arrays.asList("PENDING", "CONFIRMED"),

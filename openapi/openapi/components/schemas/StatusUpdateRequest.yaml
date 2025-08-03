@@ -5,11 +5,10 @@ properties:
   status:
     description: "New status for the beer order"
     type: string
-    minLength: 1
     enum:
-      - NEW
-      - PAID
+      - PENDING
+      - CONFIRMED
+      - SHIPPED
+      - DELIVERED
       - CANCELLED
-      - INPROCESS
-      - COMPLETE
-    example: "PAID"
+    example: "CONFIRMED"
