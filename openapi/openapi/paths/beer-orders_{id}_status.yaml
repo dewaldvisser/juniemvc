@@ -1,0 +1,64 @@
+put:
+  tags:
+    - Beer Order
+  summary: Update beer order status
+  description: "Update the status of a specific beer order by its unique identifier."
+  operationId: updateBeerOrderStatus
+  security:
+    - main_auth:
+        - 'write:beer-orders'
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      description: "Unique identifier of the beer order"
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  requestBody:
+    description: "New status for the beer order"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/StatusUpdateRequest.yaml'
+        example:
+          status: "CONFIRMED"
+  responses:
+    '200':
+      description: Successfully updated the beer order status
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderDto.yaml'
+          example:
+            id: 1
+            version: 2
+            customerRef: "CUSTOMER-123"
+            paymentAmount: 45.99
+            status: "CONFIRMED"
+            createdDate: "2023-01-15T10:30:00"
+            updatedDate: "2023-01-15T11:00:00"
+            beerOrderLines:
+              - id: 1
+                version: 1
+                beerId: 1
+                orderQuantity: 2
+                quantityAllocated: 0
+                status: "CONFIRMED"
+                createdDate: "2023-01-15T10:30:00"
+                updatedDate: "2023-01-15T10:30:00"
+    '400':
+      description: Invalid input - validation errors or invalid status transition
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '404':
+      description: Beer order not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'

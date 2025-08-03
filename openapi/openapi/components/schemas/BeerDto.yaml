@@ -1,0 +1,56 @@
+type: object
+required:
+  - beerName
+  - beerStyle
+  - upc
+  - quantityOnHand
+  - price
+properties:
+  id:
+    description: "Unique identifier for the beer (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  version:
+    description: "Version number for optimistic locking (read-only)"
+    type: integer
+    readOnly: true
+    example: 1
+  beerName:
+    description: "Name of the beer"
+    type: string
+    minLength: 1
+    example: "Mango Bobs"
+  beerStyle:
+    description: "Style of the beer (e.g., ALE, PALE ALE, IPA, etc.)"
+    type: string
+    minLength: 1
+    example: "IPA"
+  upc:
+    description: "Universal Product Code - a 13-digit number assigned to each unique beer product by the Federal Bar Association"
+    type: string
+    minLength: 1
+    example: "1234567890123"
+  quantityOnHand:
+    description: "Current quantity of beer in stock"
+    type: integer
+    minimum: 0
+    example: 50
+  price:
+    description: "Price of the beer"
+    type: number
+    format: decimal
+    exclusiveMinimum: 0
+    example: 12.99
+  createdDate:
+    description: "Date and time when the beer was created (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-15T10:30:00"
+  updatedDate:
+    description: "Date and time when the beer was last updated (read-only)"
+    type: string
+    format: date-time
+    readOnly: true
+    example: "2023-01-20T14:45:00"

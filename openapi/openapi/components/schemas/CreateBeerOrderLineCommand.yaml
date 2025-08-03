@@ -1,0 +1,15 @@
+type: object
+required:
+  - beerId
+  - orderQuantity
+properties:
+  beerId:
+    description: "Identifier of the beer to be ordered"
+    type: integer
+    minimum: 1
+    example: 1
+  orderQuantity:
+    description: "Quantity of beer to be ordered"
+    type: integer
+    minimum: 1
+    example: 2

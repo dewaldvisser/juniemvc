@@ -1,0 +1,99 @@
+openapi: 3.1.0
+info:
+  version: 1.0.0
+  title: Junie MVC Beer API
+  termsOfService: https://springframework.guru/terms/
+  contact:
+    name: Spring Framework Guru Support
+    email: support@springframework.guru
+    url: https://springframework.guru/contact
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  x-logo:
+    url: 'https://redocly.github.io/openapi-template/logo.png'
+    altText: Junie MVC Beer API logo
+  description: >
+    This is the **Junie MVC Beer API** for managing beer inventory and operations.
+
+    # Introduction
+
+    The Junie MVC Beer API provides a comprehensive set of endpoints for managing
+    beer data including creating, reading, updating, and deleting beer records.
+    Each beer contains detailed information such as name, style, UPC code,
+    quantity on hand, and pricing information.
+
+    # Features
+
+    - **Full CRUD Operations**: Create, read, update, and delete beer records
+    - **Validation**: Comprehensive input validation with detailed error messages
+    - **RESTful Design**: Follows REST API best practices and conventions
+    - **Detailed Documentation**: Complete API documentation with examples
+externalDocs:
+  description: "Find out how to create a GitHub repo for your OpenAPI definition."
+  url: 'https://github.com/Redocly/create-openapi-repo'
+tags:
+  - name: Beer
+    description: "Operations for managing beer inventory and data."
+  - name: Beer Order
+    description: "Operations for managing beer orders and order processing."
+  - name: Customer
+    description: "Operations for managing customer data and information."
+  - name: Beer Order Shipment
+    description: "Operations for managing beer order shipments and tracking."
+x-tagGroups:
+  - name: Beer Management
+    tags:
+      - Beer
+      - Beer Order
+      - Beer Order Shipment
+      - Customer
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development server
+  - url: https://{tenant}/api/v1
+    variables:
+      tenant:
+        default: www
+        description: Your tenant id
+  - url: https://example.com/api/v1
+paths:
+  '/beers':
+    $ref: 'paths/beers.yaml'
+  '/beers/{id}':
+    $ref: 'paths/beers_{id}.yaml'
+  '/beer-orders':
+    $ref: 'paths/beer-orders.yaml'
+  '/beer-orders/{id}':
+    $ref: 'paths/beer-orders_{id}.yaml'
+  '/beer-orders/{id}/status':
+    $ref: 'paths/beer-orders_{id}_status.yaml'
+  '/customers':
+    $ref: 'paths/customers.yaml'
+  '/customers/{id}':
+    $ref: 'paths/customers_{id}.yaml'
+  '/beer-order-shipments':
+    $ref: 'paths/beer-order-shipments.yaml'
+  '/beer-order-shipments/{id}':
+    $ref: 'paths/beer-order-shipments_{id}.yaml'
+components:
+  securitySchemes:
+    main_auth:
+      description: "Example description text of the OAuth2 scheme."
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: http://example.com/api/oauth/dialog
+          scopes:
+            'read:users': read user info
+            'write:users': modify or remove users
+            'write:beer-orders': create and modify beer orders
+            'write:beer-order-shipments': create and modify beer order shipments
+    api_key:
+      description: "Example description text of the API key scheme."
+      type: apiKey
+      in: header
+      name: api_key
+    basic_auth:
+      type: http
+      scheme: basic

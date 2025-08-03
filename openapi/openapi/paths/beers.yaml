@@ -1,0 +1,90 @@
+get:
+  tags:
+    - Beer
+  summary: Get all beers
+  description: "Retrieve a list of all beers in the system."
+  operationId: getAllBeers
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  responses:
+    '200':
+      description: Successfully retrieved list of beers
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/BeerDto.yaml'
+          example:
+            - id: 1
+              version: 1
+              beerName: "Mango Bobs"
+              beerStyle: "IPA"
+              upc: "1234567890123"
+              quantityOnHand: 50
+              price: 12.99
+              createdDate: "2023-01-15T10:30:00"
+              updatedDate: "2023-01-20T14:45:00"
+            - id: 2
+              version: 1
+              beerName: "Galaxy Cat"
+              beerStyle: "PALE_ALE"
+              upc: "1234567890124"
+              quantityOnHand: 25
+              price: 11.99
+              createdDate: "2023-01-16T11:30:00"
+              updatedDate: "2023-01-21T15:45:00"
+    '401':
+      description: Unauthorized - authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+post:
+  tags:
+    - Beer
+  summary: Create a new beer
+  description: "Create a new beer in the system. The ID, version, createdDate, and updatedDate fields will be automatically generated and should not be provided in the request."
+  operationId: createBeer
+  security:
+    - main_auth:
+        - 'write:beers'
+    - api_key: []
+  requestBody:
+    description: "Beer data to create"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/BeerDto.yaml'
+        example:
+          beerName: "New Brew"
+          beerStyle: "LAGER"
+          upc: "1234567890125"
+          quantityOnHand: 100
+          price: 9.99
+  responses:
+    '201':
+      description: Successfully created a new beer
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerDto.yaml'
+          example:
+            id: 3
+            version: 1
+            beerName: "New Brew"
+            beerStyle: "LAGER"
+            upc: "1234567890125"
+            quantityOnHand: 100
+            price: 9.99
+            createdDate: "2023-01-22T09:15:00"
+            updatedDate: "2023-01-22T09:15:00"
+    '400':
+      description: Invalid input - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'

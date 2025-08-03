@@ -1,0 +1,111 @@
+get:
+  tags:
+    - Beer Order
+  summary: Get beer order by ID
+  description: "Retrieve a specific beer order by its unique identifier."
+  operationId: getBeerOrderById
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  parameters:
+    - name: id
+      in: path
+      description: "Unique identifier of the beer order"
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  responses:
+    '200':
+      description: Successfully retrieved the beer order
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderDto.yaml'
+          example:
+            id: 1
+            version: 1
+            customerRef: "CUSTOMER-123"
+            paymentAmount: 45.99
+            status: "PENDING"
+            createdDate: "2023-01-15T10:30:00"
+            updatedDate: "2023-01-15T10:30:00"
+            beerOrderLines:
+              - id: 1
+                version: 1
+                beerId: 1
+                beer:
+                  id: 1
+                  beerName: "Mango Bobs"
+                  beerStyle: "IPA"
+                  upc: "1234567890123"
+                  quantityOnHand: 50
+                  price: 12.99
+                orderQuantity: 2
+                quantityAllocated: 0
+                status: "CONFIRMED"
+                createdDate: "2023-01-15T10:30:00"
+                updatedDate: "2023-01-15T10:30:00"
+              - id: 2
+                version: 1
+                beerId: 2
+                beer:
+                  id: 2
+                  beerName: "Galaxy Cat"
+                  beerStyle: "PALE_ALE"
+                  upc: "1234567890124"
+                  quantityOnHand: 25
+                  price: 11.99
+                orderQuantity: 1
+                quantityAllocated: 0
+                status: "CONFIRMED"
+                createdDate: "2023-01-15T10:30:00"
+                updatedDate: "2023-01-15T10:30:00"
+    '404':
+      description: Beer order not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '400':
+      description: Invalid order ID
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+delete:
+  tags:
+    - Beer Order
+  summary: Delete beer order by ID
+  description: "Delete a specific beer order by its unique identifier."
+  operationId: deleteBeerOrder
+  security:
+    - main_auth:
+        - 'write:beer-orders'
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      description: "Unique identifier of the beer order to delete"
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  responses:
+    '204':
+      description: Successfully deleted the beer order
+    '404':
+      description: Beer order not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '400':
+      description: Invalid order ID
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'

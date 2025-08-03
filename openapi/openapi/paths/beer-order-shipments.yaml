@@ -1,0 +1,101 @@
+get:
+  tags:
+    - Beer Order Shipment
+  summary: Get all beer order shipments
+  description: "Retrieve a list of all beer order shipments in the system. Optionally filter by beer order ID."
+  operationId: getAllBeerOrderShipments
+  security:
+    - api_key: []
+    - basic_auth: []
+    - {}
+  parameters:
+    - name: beerOrderId
+      in: query
+      description: "Filter shipments by beer order ID"
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+  responses:
+    '200':
+      description: Successfully retrieved list of beer order shipments
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/BeerOrderShipmentDto.yaml'
+          example:
+            - id: 1
+              version: 1
+              shipmentDate: "2023-01-22T09:00:00"
+              carrier: "FedEx"
+              trackingNumber: "1234567890"
+              beerOrderId: 1
+              createdDate: "2023-01-22T08:30:00"
+              updatedDate: "2023-01-22T08:30:00"
+            - id: 2
+              version: 1
+              shipmentDate: "2023-01-23T10:00:00"
+              carrier: "UPS"
+              trackingNumber: "0987654321"
+              beerOrderId: 2
+              createdDate: "2023-01-23T09:30:00"
+              updatedDate: "2023-01-23T09:30:00"
+    '400':
+      description: Invalid query parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+post:
+  tags:
+    - Beer Order Shipment
+  summary: Create a new beer order shipment
+  description: "Create a new beer order shipment in the system. The ID, version, createdDate, and updatedDate will be automatically set and should not be provided in the request."
+  operationId: createBeerOrderShipment
+  security:
+    - main_auth:
+        - 'write:beer-order-shipments'
+    - api_key: []
+  requestBody:
+    description: "Beer order shipment data to create"
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/CreateBeerOrderShipmentCommand.yaml'
+        example:
+          shipmentDate: "2023-01-22T09:00:00"
+          carrier: "FedEx"
+          trackingNumber: "1234567890"
+          beerOrderId: 1
+  responses:
+    '201':
+      description: Successfully created a new beer order shipment
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderShipmentDto.yaml'
+          example:
+            id: 1
+            version: 1
+            shipmentDate: "2023-01-22T09:00:00"
+            carrier: "FedEx"
+            trackingNumber: "1234567890"
+            beerOrderId: 1
+            createdDate: "2023-01-22T08:30:00"
+            updatedDate: "2023-01-22T08:30:00"
+    '400':
+      description: Invalid input - validation errors
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'
+    '404':
+      description: Referenced beer order not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Problem.yaml'

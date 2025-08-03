@@ -1,0 +1,14 @@
+type: object
+required:
+  - status
+properties:
+  status:
+    description: "New status for the beer order"
+    type: string
+    enum:
+      - PENDING
+      - CONFIRMED
+      - SHIPPED
+      - DELIVERED
+      - CANCELLED
+    example: "CONFIRMED"
